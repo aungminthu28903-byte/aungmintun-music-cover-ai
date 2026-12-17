@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freddie Mercury AI Cover</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#0f0f1a;color:#fff;padding:16px}h1{text-align:center;color:#ffcc00;font-size:26px}h1 span{font-size:13px;color:#aaa;display:block;margin-top:5px}.card{background:#1e1e2e;padding:16px;border-radius:14px;margin:12px 0}label{font-weight:bold}input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:16px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:17px;margin-top:8px}.yellow{background:#ffcc00}.green{background:#00e676}audio{width:100%;margin-top:8px}.song{background:#2a2a3e;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between}.small{font-size:13px;color:#aaa;text-align:center}.freddie{background:#ffcc00;color:#000;padding:16px;border-radius:12px;text-align:center;font-weight:bold;font-size:21px}.freddie span{font-size:13px;font-weight:normal;display:block;margin-top:4px}</style></head>
+<body>
+<h1>👑 Freddie Mercury AI Cover<span>Free • Freddie အသံသီးသန့် • သီချင်း အများကြီး • Download</span></h1>
+<div class="card">
+<label>1. 🎵 သီချင်း ရွေးပါ (အများကြီး ရွေးလို့ရ)</label>
+<input type="file" id="up" accept="audio/*" multiple>
+<div id="list"></div>
+</div>
+<div class="card">
+<label>2. 🎤 AI အသံ</label>
+<div class="freddie">👑 Freddie Mercury - ONLY<span>ဒီဆိုဒ်က Freddie Mercury အသံသီးသန့် ပြောင်းပေးမယ်!</span></div>
+<button class="btn yellow" onclick="document.getElementById('engine').scrollIntoView({behavior:'smooth'})">⚡ အောက်မှာ Freddie အသံနဲ့ ပြောင်းမယ် ↓</button>
+</div>
+<div class="card" id="engine">
+<label>3. ⚡ Freddie Mercury အသံနဲ့ ပြောင်းပါ!</label>
+<p class="small">ဒီထဲမှာ သီချင်း တင် → Freddie Mercury Model ရွေး → Inference နှိပ် → Download လုပ်!</p>
+<iframe src="https://huggingface.co/spaces/maisonarmani/RVC_Zero" style="width:100%;height:620px;border:none;border-radius:12px;background:white"></iframe>
+</div>
+<div class="card">
+<label>4. ⬇️ Freddie အသံနဲ့ ရလာတဲ့ သီချင်း Download လုပ်ပါ!</label>
+<input type="file" id="result" accept="audio/*">
+<audio id="ra" controls style="display:none"></audio>
+<a id="dl" class="btn green" style="display:none;text-decoration:none;text-align:center;color:#000" download="Freddie-Mercury-Cover.mp3">⬇️ Download လုပ်မယ်</a>
+</div>
+<p class="small">Made by Aung Min Thu ❤️ Freddie Mercury Fan - Free</p>
+<script>
+document.getElementById('up').addEventListener('change',e=>{
+for(let f of e.target.files){
+let d=document.createElement('div');d.className='song';
+d.innerHTML='<span>🎵 '+f.name+'</span><span>✅</span>';
+document.getElementById('list').appendChild(d);}});
+document.getElementById('result').addEventListener('change',e=>{
+let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);
+let a=document.getElementById('ra');a.src=url;a.style.display='block';
+let d=document.getElementById('dl');d.href=url;d.style.display='block';});
+</script>
+</body></html>
