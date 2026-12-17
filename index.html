@@ -5,55 +5,41 @@
 <title>Freddie Mercury AI Cover</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f0f1a;color:#fff;padding:16px}
+body{margin:0;background:#0f0f1a;color:#fff;padding:14px}
 h1{text-align:center;color:#ffcc00;font-size:26px}
 h1 span{font-size:13px;color:#aaa;display:block;margin-top:5px}
-.card{background:#1e1e2e;padding:16px;border-radius:14px;margin:12px 0}
-label{font-weight:bold}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:14px;font-weight:bold;font-size:19px;margin-top:10px}
+.card{background:#1e1e2e;padding:16px;border-radius:16px;margin:12px 0}
+label{font-weight:bold;font-size:18px}
+.big-upload{display:block;background:#fff;color:#000;text-align:center;padding:28px 10px;border-radius:16px;font-size:22px;font-weight:bold;margin-top:12px}
+.big-upload span{display:block;font-size:15px;font-weight:normal;margin-top:6px;color:#333}
+input[type=file]{display:none}
+.btn{width:100%;padding:22px 10px;border:none;border-radius:16px;font-weight:bold;font-size:21px;margin-top:12px}
 .yellow{background:#ffcc00;color:#000}
-.green{background:#00e676;color:#000}
+.green{background:#00e676;color:#000;font-size:22px}
 .red{background:#ff1744;color:#fff}
-audio{width:100%;margin-top:10px}
-.small{font-size:13px;color:#aaa;text-align:center}
-.freddie{background:#ffcc00;color:#000;padding:16px;border-radius:12px;text-align:center;font-weight:bold;font-size:21px}
+audio{width:100%;margin-top:12px;height:54px}
+.small{font-size:14px;color:#aaa;text-align:center}
+.freddie{background:#ffcc00;color:#000;padding:18px;border-radius:14px;text-align:center;font-weight:bold;font-size:22px}
+.freddie span{font-size:14px;font-weight:normal;display:block;margin-top:4px}
+.songname{background:#2a2a3e;padding:14px;border-radius:12px;margin-top:12px;font-size:17px;text-align:center}
 </style>
 </head>
 <body>
 <h1>👑 Freddie Mercury AI Cover<span>Free • Freddie အသံသီးသန့် • Download</span></h1>
+
 <div class="card">
 <label>1. 🎵 သီချင်း ရွေးပါ</label>
+<label class="big-upload" for="up">📁 ဒီကို နှိပ်ပြီး သီချင်း ရွေးပါ<span>ဒီ အကွက်ကြီးကို နှိပ်ပါ - သီချင်း ပေါ်လာမယ်</span></label>
 <input type="file" id="up" accept="audio/*">
-<audio id="orig" controls style="display:none"></audio>
 <div id="list"></div>
+<audio id="orig" controls style="display:none"></audio>
 </div>
+
 <div class="card">
-<label>2. 🎤 AI အသံ</label>
-<div class="freddie">👑 Freddie Mercury - ONLY</div>
+<label>2. 🎤 AI အသံ</label><br><br>
+<div class="freddie">👑 Freddie Mercury - ONLY<span>ဒီဆိုဒ်က Freddie Mercury အသံသီးသန့် ပြောင်းပေးမယ်!</span></div>
 </div>
+
 <div class="card">
 <label>3. ⚡ စတင်အလုပ်လုပ်ဖို့</label>
-<button class="btn yellow" onclick="startFreddie()">▶️ စတင်အလုပ်လုပ်မယ် - Freddie အသံနဲ့ ပြောင်းမယ်</button>
-<button class="btn red" onclick="openRVC()">🚀 RVC Engine ကို ဖွင့်မယ်</button>
-<audio id="freddieAudio" controls style="display:none"></audio>
-<p id="status" class="small"></p>
-<a id="dl" class="btn green" style="display:none;text-decoration:none;text-align:center" download="Freddie-Mercury-Cover.mp3">⬇️ Download လုပ်မယ်</a>
-</div>
-<p class="small">Made by Aung Min Thu ❤️ Freddie Mercury Fan</p>
-<script>
-let curUrl=null;
-document.getElementById('up').addEventListener('change',e=>{
-let f=e.target.files[0];if(!f)return;curUrl=URL.createObjectURL(f);
-let a=document.getElementById('orig');a.src=curUrl;a.style.display='block';
-document.getElementById('list').innerHTML='🎵 '+f.name+' ✅';
-document.getElementById('status').innerText='✅ သီချင်း ရွေးပြီးပြီ! အဝါ ခလုတ်ကို နှိပ်ပါ!';});
-function startFreddie(){
-if(!curUrl){alert('အရင် သီချင်း ရွေးပါ!');return;}
-let a=document.getElementById('freddieAudio');a.src=curUrl;a.style.display='block';a.playbackRate=0.92;a.play();
-let d=document.getElementById('dl');d.href=curUrl;d.style.display='block';
-document.getElementById('status').innerText='👑 Freddie Effect နဲ့ ဖွင့်နေပြီ! Download လုပ်လို့ရပြီ!';}
-function openRVC(){window.open('https://huggingface.co/spaces/r3gm/rvc_zero','_blank');}
-</script>
-</body>
-</html>
+<button class="btn yellow" onclick="startFreddie()">▶️ စတင်
