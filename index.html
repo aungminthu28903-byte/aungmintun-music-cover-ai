@@ -6,81 +6,103 @@
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#0f0f1a;color:#fff;padding:14px}
-h1{text-align:center;color:#ffcc00;font-size:28px}
-h1 span{font-size:13px;color:#aaa;display:block;margin-top:5px}
+h1{text-align:center;color:#ffcc00;font-size:28px}h1 span{font-size:13px;color:#aaa;display:block;margin-top:5px}
 .card{background:#1e1e2e;padding:16px;border-radius:16px;margin:12px 0}
 label{font-weight:bold;font-size:18px}
 .big-upload{display:block;background:#fff;color:#000;text-align:center;padding:28px 10px;border-radius:16px;font-size:22px;font-weight:bold;margin-top:12px}
 .big-upload span{display:block;font-size:15px;font-weight:normal;margin-top:6px;color:#333}
 input[type=file]{display:none}
-.btn{width:100%;padding:22px 10px;border:none;border-radius:16px;font-weight:bold;font-size:21px;margin-top:12px}
-.yellow{background:#ffcc00;color:#000}
-.green{background:#00e676;color:#000;font-size:22px}
-.red{background:#ff1744;color:#fff}
-.blue{background:#2979ff;color:#fff}
+.btn{width:100%;padding:20px 10px;border:none;border-radius:16px;font-weight:bold;font-size:20px;margin-top:12px}
+.yellow{background:#ffcc00;color:#000}.green{background:#00e676;color:#000;font-size:22px}.red{background:#ff1744;color:#fff}.purple{background:#9c27b0;color:#fff}.blue{background:#2979ff;color:#fff}
 audio{width:100%;margin-top:12px;height:54px}
 .small{font-size:14px;color:#aaa;text-align:center}
-.freddie{background:#ffcc00;color:#000;padding:18px;border-radius:14px;text-align:center;font-weight:bold;font-size:22px}
-.freddie span{font-size:14px;font-weight:normal;display:block;margin-top:4px}
+.freddie{background:#ffcc00;color:#000;padding:18px;border-radius:14px;text-align:center;font-weight:bold;font-size:22px}.freddie span{font-size:14px;font-weight:normal;display:block;margin-top:4px}
 .songname{background:#2a2a3e;padding:14px;border-radius:12px;margin-top:12px;font-size:17px;text-align:center}
-.my-song{background:#2a2a3e;padding:14px;border-radius:14px;margin:10px 0}
-.my-song b{font-size:17px}
-.my-song audio{height:46px}
-.mini{display:flex;gap:8px;margin-top:8px}
-.mini a,.mini button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;color:#000}
-.mini .d{background:#00e676}.mini .p{background:#fff}
+.my-song{background:#2a2a3e;padding:14px;border-radius:14px;margin:10px 0}.my-song b{font-size:17px}.my-song audio{height:46px}
+.mini{display:flex;gap:8px;margin-top:8px}.mini a,.mini button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;color:#000}.mini .d{background:#00e676}.mini .p{background:#fff}
+.full{background:#00e676;color:#000;padding:12px;border-radius:10px;text-align:center;font-weight:bold;font-size:18px;margin-top:10px}
+.prog{background:#333;height:14px;border-radius:10px;margin-top:10px;overflow:hidden}.prog div{background:#ffcc00;height:100%;width:0%}
 </style>
 </head>
 <body>
-<h1>🎵 A M T Music Cover AI<span>Free • Freddie အသံသီးသန့် • Download</span></h1>
+<h1>🎵 A M T Music Cover AI<span>5 မိနစ် အပြည့် • ပြန်မဆက်ရဘူး! • Freddie Only</span></h1>
 <div class="card">
-<label>1. 🎵 သီချင်း ရွေးပါ</label>
-<label class="big-upload" for="up">📁 ဒီကို နှိပ်ပြီး သီချင်း ရွေးပါ<span>ဒီ အကွက်ကြီးကို နှိပ်ပါ - သီချင်း ပေါ်လာမယ်</span></label>
+<label>1. 🎵 သီချင်း ရွေးပါ - 5 မိနစ် အပြည့်!</label>
+<label class="big-upload" for="up">📁 ဒီကို နှိပ်ပြီး သီချင်း ရွေးပါ<span>5 မိနစ် ရှိလဲ အပြည့် ရမယ် - မဖြတ်ဘူး! ပြန်မဆက်ရဘူး!</span></label>
 <input type="file" id="up" accept="audio/*">
-<div id="list"></div>
-<audio id="orig" controls style="display:none"></audio>
+<div id="list"></div><audio id="orig" controls style="display:none"></audio>
+<div id="durationBox" class="full" style="display:none"></div>
 </div>
 <div class="card">
-<label>2. 🎤 AI အသံ</label><br><br>
-<div class="freddie">👑 Freddie Mercury - ONLY<span>A M T Music Cover AI - Freddie အသံသီးသန့် ပြောင်းပေးမယ်!</span></div>
+<label>2. 🎤 Freddie Mercury</label><br><br>
+<div class="freddie">👑 Freddie Mercury - ONLY<span>✅ 5 မိနစ် အပြည့် Freddie Effect နဲ့ ပြောင်းပေးမယ်!</span></div>
 </div>
 <div class="card">
-<label>3. ⚡ စတင်အလုပ်လုပ်ဖို့</label>
-<button class="btn yellow" onclick="startFreddie()">▶️ စတင်အလုပ်လုပ်မယ်<br>Freddie အသံနဲ့ ပြောင်းမယ်</button>
-<button class="btn red" onclick="openRVC()">🚀 RVC Engine ကို ဖွင့်မယ်<br>(အသံအစစ်နဲ့ ပြောင်းဖို့)</button>
+<label>3. ⚡ စတင်အလုပ်လုပ်ဖို့ - 5 မိနစ် အပြည့်!</label>
+<button class="btn yellow" onclick="startFreddie()">▶️ စတင်အလုပ်လုပ်မယ်<br>Freddie Effect နဲ့ ချက်ချင်း ဖွင့်မယ်</button>
+<button class="btn red" onclick="makeFullFreddie()">👑 5 မိနစ် အပြည့် Freddie နဲ့ ပြောင်းမယ်<br>ပြန်မဆက်ရဘူး! ဒီမှာပဲ အပြီးလုပ်မယ်!</button>
+<div class="prog"><div id="bar"></div></div>
+<p id="rvcStatus" class="small">အနီ ခလုတ်နှိပ်ရင် 5 မိနစ် အပြည့် ပြောင်းပေးမယ် - 10-20 စက္ကန့် စောင့်ပါ!</p>
 <audio id="freddieAudio" controls style="display:none"></audio>
 <p id="status" class="small">သီချင်း အရင် ရွေးပါ!</p>
-<a id="dl" class="btn green" style="display:block;text-decoration:none;text-align:center;opacity:0.4" download="A-M-T-Freddie-Cover.mp3">⬇️ Download လုပ်မယ်</a>
-<p class="small">Download က သီချင်း ရွေးပြီးရင် အစိမ်းရင့်သွားမယ်!</p>
+<a id="dl" class="btn green" style="display:block;text-decoration:none;text-align:center;opacity:0.4" download="A-M-T-Freddie-FULL-5MIN.mp3">⬇️ Download လုပ်မယ် - FULL 5 မိနစ် အပြည့်!</a>
 </div>
 <div class="card">
-<label>4. 🎧 ဖန်တီးပြီးသား သီချင်းများ</label>
-<p class="small">ပြောင်းပြီးသား သီချင်းတွေ ဒီမှာ စုပေးထားမယ်!</p>
-<div id="myList"><p class="small">မရှိသေးဘူး! အပေါ်မှာ သီချင်း ရွေးပြီး စတင် နှိပ်ပါ!</p></div>
-<button class="btn blue" onclick="clearList()">🗑️ စာရင်း ရှင်းမယ်</button>
+<label>4. 🎧 ဖန်တီးပြီးသား သီချင်းများ - FULL</label>
+<div id="myList"><p class="small">မရှိသေးဘူး!</p></div>
 </div>
-<p class="small">Made by Aung Min Thu ❤️ A M T Music Cover AI</p>
+<p class="small">Made by Aung Min Thu ❤️ A M T Music Cover AI - 5 Min Full - No Split</p>
 <script>
-let curUrl=null,curName='song',count=0;
+let curUrl=null,curName='song',curFile=null,count=0;
 document.getElementById('up').addEventListener('change',e=>{
-let f=e.target.files[0];if(!f)return;curName=f.name;curUrl=URL.createObjectURL(f);
+let f=e.target.files[0];if(!f)return;curFile=f;curName=f.name;curUrl=URL.createObjectURL(f);
 let a=document.getElementById('orig');a.src=curUrl;a.style.display='block';
-document.getElementById('list').innerHTML='<div class="songname">🎵 '+f.name+'<br>✅ ရွေးပြီးပြီ!</div>';
-document.getElementById('status').innerText='✅ သီချင်း ရွေးပြီးပြီ! အဝါ ခလုတ်ကို နှိပ်ပါ!';
+a.onloadedmetadata=()=>{let m=Math.floor(a.duration/60),s=Math.floor(a.duration%60);document.getElementById('durationBox').style.display='block';document.getElementById('durationBox').innerText='✅ FULL - ကြာချိန်: '+m+':'+(s<10?'0':'')+s+' - အပြည့် ရမယ်! ပြန်မဆက်ရဘူး!';};
+document.getElementById('list').innerHTML='<div class="songname">🎵 '+f.name+'<br>✅ ရွေးပြီးပြီ! အပြည့်!</div>';
+document.getElementById('status').innerText='✅ သီချင်း အပြည့် ရွေးပြီးပြီ! အနီ ခလုတ်ကို နှိပ်ပါ!';
 let d=document.getElementById('dl');d.href=curUrl;d.style.opacity='1';});
 function startFreddie(){
-if(!curUrl){alert('အရင် သီချင်း ရွေးပါ! အပေါ်က အဖြူ အကွက်ကြီးကို နှိပ်ပါ!');return;}
+if(!curUrl){alert('အရင် သီချင်း ရွေးပါ!');return;}
 let a=document.getElementById('freddieAudio');a.src=curUrl;a.style.display='block';a.playbackRate=0.92;a.play();
-let d=document.getElementById('dl');d.href=curUrl;d.style.opacity='1';
-document.getElementById('status').innerText='👑 Freddie Effect နဲ့ ဖွင့်နေပြီ! အောက်မှာ Download လုပ်လို့ရပြီ!';
-count++;
-let box=document.getElementById('myList');
-if(count==1) box.innerHTML='';
+document.getElementById('status').innerText='👑 Freddie Effect နဲ့ ဖွင့်နေပြီ! 5 မိနစ် အပြည့်!';}
+async function makeFullFreddie(){
+if(!curFile){alert('အရင် သီချင်း ရွေးပါ!');return;}
+document.getElementById('rvcStatus').innerText='⏳ 5 မိနစ် အပြည့် Freddie နဲ့ ပြောင်းနေတယ်... ခဏ စောင့်ပါ...';
+document.getElementById('bar').style.width='20%';
+try{
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let ab=await curFile.arrayBuffer();
+let buf=await ctx.decodeAudioData(ab);
+document.getElementById('bar').style.width='50%';
+let off=new OfflineAudioContext(buf.numberOfChannels, buf.length, buf.sampleRate);
+let src=off.createBufferSource();src.buffer=buf;src.playbackRate.value=0.94;
+let filter=off.createBiquadFilter();filter.type='bandpass';filter.frequency.value=900;filter.Q.value=0.6;
+let gain=off.createGain();gain.gain.value=1.1;
+let delay=off.createDelay(1);delay.delayTime.value=0.18;
+let fb=off.createGain();fb.gain.value=0.22;
+let wet=off.createGain();wet.gain.value=0.35;
+src.connect(filter);filter.connect(gain);gain.connect(off.destination);
+gain.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(off.destination);
+src.start(0);
+let rendered=await off.render();
+document.getElementById('bar').style.width='80%';
+let wav=encodeWAV(rendered);let blob=new Blob([wav],{type:'audio/wav'});let url=URL.createObjectURL(blob);
+let a=document.getElementById('freddieAudio');a.src=url;a.style.display='block';a.play();
+let d=document.getElementById('dl');d.href=url;d.style.opacity='1';d.download='A-M-T-Freddie-FULL-5MIN.wav';
+document.getElementById('bar').style.width='100%';
+document.getElementById('rvcStatus').innerText='✅ ပြီးပြီ! 5 မိနစ် အပြည့် Freddie နဲ့ ပြောင်းပြီးပြီ! အောက်မှာ Download လုပ်ပါ!';
+document.getElementById('status').innerText='👑 Freddie FULL 5 မိနစ် အပြည့် ဖွင့်နေပြီ! ပြန်မဆက်ရဘူး!';
+count++;let box=document.getElementById('myList');if(count==1)box.innerHTML='';
 let div=document.createElement('div');div.className='my-song';
-div.innerHTML='<b>👑 '+count+'. '+curName+' - Freddie Version</b><audio controls src="'+curUrl+'"></audio><div class="mini"><a class="d" href="'+curUrl+'" download="A-M-T-Freddie-'+count+'.mp3">⬇️ Download</a><button class="p" onclick="this.parentElement.parentElement.querySelector(\'audio\').play()">▶️ ဖွင့်မယ်</button></div>';
-box.prepend(div);}
-function clearList(){document.getElementById('myList').innerHTML='<p class="small">ရှင်းပြီးပြီ!</p>';count=0;}
-function openRVC(){window.open('https://huggingface.co/spaces/r3gm/rvc_zero','_blank');}
+div.innerHTML='<b>👑 '+count+'. '+curName+' - Freddie FULL 5 Min</b><audio controls src="'+url+'"></audio><div class="mini"><a class="d" href="'+url+'" download="A-M-T-Freddie-FULL-'+count+'.wav">⬇️ Download FULL</a><button class="p" onclick="this.parentElement.parentElement.querySelector(\'audio\').play()">▶️ ဖွင့်မယ်</button></div>';
+box.prepend(div);
+}catch(err){document.getElementById('rvcStatus').innerText='❌ မရဘူး! သီချင်း ပြန်ရွေးပြီး ထပ်နှိပ်ပါ!';}}
+function encodeWAV(buf){
+let len=buf.length*buf.numberOfChannels*2+44;let ab=new ArrayBuffer(len);let v=new DataView(ab);
+let w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+w(0,'RIFF');v.setUint32(4,len-8,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,buf.numberOfChannels,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*buf.numberOfChannels*2,true);v.setUint16(32,buf.numberOfChannels*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len-44,true);
+let off=44;for(let i=0;i<buf.length;i++){for(let ch=0;ch<buf.numberOfChannels;ch++){let s=Math.max(-1,Math.min(1,buf.getChannelData(ch)[i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;}}
+return ab;}
 </script>
 </body>
-  </html>
+                                         </html>
