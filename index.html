@@ -49,4 +49,38 @@ audio{width:100%;margin-top:12px;height:54px}
 <button class="btn yellow" onclick="startFreddie()">▶️ စတင်အလုပ်လုပ်မယ်<br>Freddie အသံနဲ့ ပြောင်းမယ်</button>
 <button class="btn red" onclick="openRVC()">🚀 RVC Engine ကို ဖွင့်မယ်<br>(အသံအစစ်နဲ့ ပြောင်းဖို့)</button>
 <audio id="freddieAudio" controls style="display:none"></audio>
-<p id="status" class="small">သီချင်း အရင်
+<p id="status" class="small">သီချင်း အရင် ရွေးပါ!</p>
+<a id="dl" class="btn green" style="display:block;text-decoration:none;text-align:center;opacity:0.4" download="A-M-T-Freddie-Cover.mp3">⬇️ Download လုပ်မယ်</a>
+<p class="small">Download က သီချင်း ရွေးပြီးရင် အစိမ်းရင့်သွားမယ်!</p>
+</div>
+<div class="card">
+<label>4. 🎧 ဖန်တီးပြီးသား သီချင်းများ</label>
+<p class="small">ပြောင်းပြီးသား သီချင်းတွေ ဒီမှာ စုပေးထားမယ်!</p>
+<div id="myList"><p class="small">မရှိသေးဘူး! အပေါ်မှာ သီချင်း ရွေးပြီး စတင် နှိပ်ပါ!</p></div>
+<button class="btn blue" onclick="clearList()">🗑️ စာရင်း ရှင်းမယ်</button>
+</div>
+<p class="small">Made by Aung Min Thu ❤️ A M T Music Cover AI</p>
+<script>
+let curUrl=null,curName='song',count=0;
+document.getElementById('up').addEventListener('change',e=>{
+let f=e.target.files[0];if(!f)return;curName=f.name;curUrl=URL.createObjectURL(f);
+let a=document.getElementById('orig');a.src=curUrl;a.style.display='block';
+document.getElementById('list').innerHTML='<div class="songname">🎵 '+f.name+'<br>✅ ရွေးပြီးပြီ!</div>';
+document.getElementById('status').innerText='✅ သီချင်း ရွေးပြီးပြီ! အဝါ ခလုတ်ကို နှိပ်ပါ!';
+let d=document.getElementById('dl');d.href=curUrl;d.style.opacity='1';});
+function startFreddie(){
+if(!curUrl){alert('အရင် သီချင်း ရွေးပါ! အပေါ်က အဖြူ အကွက်ကြီးကို နှိပ်ပါ!');return;}
+let a=document.getElementById('freddieAudio');a.src=curUrl;a.style.display='block';a.playbackRate=0.92;a.play();
+let d=document.getElementById('dl');d.href=curUrl;d.style.opacity='1';
+document.getElementById('status').innerText='👑 Freddie Effect နဲ့ ဖွင့်နေပြီ! အောက်မှာ Download လုပ်လို့ရပြီ!';
+count++;
+let box=document.getElementById('myList');
+if(count==1) box.innerHTML='';
+let div=document.createElement('div');div.className='my-song';
+div.innerHTML='<b>👑 '+count+'. '+curName+' - Freddie Version</b><audio controls src="'+curUrl+'"></audio><div class="mini"><a class="d" href="'+curUrl+'" download="A-M-T-Freddie-'+count+'.mp3">⬇️ Download</a><button class="p" onclick="this.parentElement.parentElement.querySelector(\'audio\').play()">▶️ ဖွင့်မယ်</button></div>';
+box.prepend(div);}
+function clearList(){document.getElementById('myList').innerHTML='<p class="small">ရှင်းပြီးပြီ!</p>';count=0;}
+function openRVC(){window.open('https://huggingface.co/spaces/r3gm/rvc_zero','_blank');}
+</script>
+</body>
+  </html>
