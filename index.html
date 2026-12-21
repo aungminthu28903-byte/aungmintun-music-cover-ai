@@ -38,7 +38,7 @@ audio{width:100%;margin-top:12px}
 </h1>
 
 <div class="card">
-<label>1. 🎵 သီချင်း ရွေးပါ</label>
+<label>1. 🎵 သီချင်းရွေးပါ</label>
 <label class="upload" for="song">📁 သီချင်းတင်ရန်</label>
 <input type="file" id="song" accept="audio/*">
 <div id="songName" class="small">သီချင်းမရွေးရသေးပါ</div>
@@ -46,7 +46,7 @@ audio{width:100%;margin-top:12px}
 </div>
 
 <div class="card">
-<label>2. 🖼️ ကိုယ်ကြိုက်တဲ့ပုံတစ်ပုံ ရွေးပါ</label>
+<label>2. 🖼️ ကိုယ်ကြိုက်တဲ့ပုံတစ်ပုံရွေးပါ</label>
 <label class="upload" for="picture">📷 ပုံတင်ရန်</label>
 <input type="file" id="picture" accept="image/*">
 <img id="preview" class="preview">
@@ -77,7 +77,8 @@ audio{width:100%;margin-top:12px}
 သီချင်းနဲ့ပုံ အရင်ရွေးပါ။
 </div>
 
-<a id="download" class="btn green" download="AMT-Music-Video.mp4">
+<a id="download" class="btn green"
+download="AMT-Music-Video.mp4">
 ⬇️ DOWNLOAD MP4 VIDEO
 </a>
 </div>
@@ -92,90 +93,64 @@ Made by Aung Min Thu ❤️<br>
 A M T Music Cover AI
 </p>
 
-<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
 
 <script>
 const $ = id => document.getElementById(id);
 
-let songFile = null;
-let imageFile = null;
-let ffmpeg = null;
-let engineReady = false;
-let outputURL = null;
+let songFile=null;
+let imageFile=null;
+let ffmpeg=null;
+let ready=false;
+let outputURL=null;
 
-function showStatus(msg){
- $('status').innerText = msg;
+function status(message){
+ $('status').innerText=message;
 }
 
-function setProgress(value){
- $('bar').style.width =
- Math.max(0,Math.min(100,value)) + '%';
+function progress(value){
+ $('bar').style.width=value+'%';
 }
-
-function getExt(file,defaultExt){
- let ext = file.name.split('.').pop().toLowerCase();
- if(!/^[a-z0-9]{1,8}$/.test(ext)) return defaultExt;
- return ext;
-}
-
-// SONG UPLOAD
 
 $('song').addEventListener('change',e=>{
-
  songFile=e.target.files[0];
  if(!songFile)return;
 
  $('songName').innerText='✅ '+songFile.name;
-
  $('audio').src=URL.createObjectURL(songFile);
  $('audio').style.display='block';
-
- showStatus('✅ သီချင်းရွေးပြီးပါပြီ။');
-
+ status('✅ သီချင်းရွေးပြီးပါပြီ။');
 });
 
-// IMAGE UPLOAD
-
 $('picture').addEventListener('change',e=>{
-
  imageFile=e.target.files[0];
  if(!imageFile)return;
 
  $('preview').src=URL.createObjectURL(imageFile);
  $('preview').style.display='block';
-
  $('picName').innerText='✅ '+imageFile.name;
-
- showStatus('✅ ပုံရွေးပြီးပါပြီ။');
-
+ status('✅ ပုံရွေးပြီးပါပြီ။');
 });
-
-// LOAD VIDEO ENGINE
 
 async function loadEngine(){
 
- if(engineReady)return;
+ if(ready)return;
 
  if(typeof FFmpeg==='undefined'){
   throw new Error('FFmpeg Library မရပါ။ Internet စစ်ပါ။');
  }
 
- showStatus('⏳ Video Engine Loading...');
+ status('⏳ Video Engine ဖွင့်နေပါတယ်...');
 
- const {createFFmpeg}=FFmpeg;
-
- ffmpeg=createFFmpeg({
+ ffmpeg=FFmpeg.createFFmpeg({
   log:true,
-  mainName:'main',
-  corePath:'https://unpkg.com/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'
+  corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'
  });
 
  await ffmpeg.load();
 
- engineReady=true;
+ ready=true;
 }
-
-// CREATE VIDEO
 
 async function createVideo(){
 
@@ -189,87 +164,59 @@ async function createVideo(){
   return;
  }
 
- const button=$('create');
+ const btn=$('create');
 
- button.disabled=true;
- button.innerText='⏳ PROCESSING...';
-
+ btn.disabled=true;
+ btn.innerText='⏳ PROCESSING...';
  $('download').style.display='none';
  $('result').style.display='none';
-
- setProgress(0);
+ progress(0);
 
  try{
 
   await loadEngine();
 
-  showStatus('⏳ ဖိုင်များပြင်ဆင်နေပါတယ်...');
+  status('⏳ သီချင်းနဲ့ပုံ ပြင်ဆင်နေပါတယ်...');
 
-  const songExt=getExt(songFile,'mp3');
-  const imageExt=getExt(imageFile,'jpg');
+  ffmpeg.FS('writeFile','song.mp3',
+   await FFmpeg.fetchFile(songFile));
 
-  const songName='amt-song.'+songExt;
-  const imageName='amt-cover.'+imageExt;
+  ffmpeg.FS('writeFile','cover.jpg',
+   await FFmpeg.fetchFile(imageFile));
 
-  ffmpeg.FS(
-   'writeFile',
-   songName,
-   await FFmpeg.fetchFile(songFile)
-  );
-
-  ffmpeg.FS(
-   'writeFile',
-   imageName,
-   await FFmpeg.fetchFile(imageFile)
-  );
-
-  showStatus('🎬 9:16 MP4 Video ဖန်တီးနေပါတယ်...');
+  ffmpeg.setProgress(({ratio})=>{
+   progress(Math.round(ratio*90));
+   status('🎬 MP4 ဖန်တီးနေပါတယ်... '+Math.round(ratio*100)+'%');
+  });
 
   await ffmpeg.run(
-
    '-loop','1',
    '-framerate','30',
-   '-i',imageName,
-   '-i',songName,
-
+   '-i','cover.jpg',
+   '-i','song.mp3',
    '-map','0:v:0',
    '-map','1:a:0',
-
-   '-vf',
-   'scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1',
-
+   '-vf','scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1',
    '-c:v','libx264',
    '-preset','ultrafast',
    '-tune','stillimage',
    '-crf','28',
    '-pix_fmt','yuv420p',
    '-r','30',
-
    '-c:a','aac',
    '-b:a','128k',
-
    '-shortest',
    '-movflags','+faststart',
-
    'AMT-Music-Video.mp4'
   );
 
-  setProgress(90);
+  status('⏳ Download ဖိုင် ပြင်ဆင်နေပါတယ်...');
 
-  showStatus('⏳ MP4 Download ပြင်ဆင်နေပါတယ်...');
+  const data=ffmpeg.FS('readFile','AMT-Music-Video.mp4');
 
-  const data=ffmpeg.FS(
-   'readFile',
-   'AMT-Music-Video.mp4'
-  );
+  const blob=new Blob([data.buffer],{type:'video/mp4'});
 
-  const blob=new Blob([data.buffer],{
-   type:'video/mp4'
-  });
-
-  if(outputURL){
-   URL.revokeObjectURL(outputURL);
-  }
+  if(outputURL)URL.revokeObjectURL(outputURL);
 
   outputURL=URL.createObjectURL(blob);
 
@@ -279,25 +226,20 @@ async function createVideo(){
   $('download').href=outputURL;
   $('download').style.display='block';
 
-  setProgress(100);
+  progress(100);
 
-  showStatus('✅ MP4 ပြီးပါပြီ။ Download ခလုတ်ကိုနှိပ်ပါ။');
-
-  // Automatic download attempt
-  $('download').click();
+  status('✅ MP4 အောင်မြင်ပါပြီ။ အစိမ်းရောင် Download ကိုနှိပ်ပါ။');
 
  }catch(error){
 
   console.error(error);
-
-  showStatus('❌ ERROR: '+error.message);
-
-  alert('MP4 မအောင်မြင်ပါ။ Internet သို့မဟုတ် ဖိုင်အရွယ်အစားစစ်ပါ။');
+  status('❌ ERROR: '+error.message);
+  alert('Video Error: '+error.message);
 
  }finally{
 
-  button.disabled=false;
-  button.innerText='🎬 CREATE MP4 VIDEO';
+  btn.disabled=false;
+  btn.innerText='🎬 CREATE MP4 VIDEO';
 
  }
 
@@ -306,6 +248,5 @@ async function createVideo(){
 $('create').addEventListener('click',createVideo);
 
 </script>
-
 </body>
 </html>
