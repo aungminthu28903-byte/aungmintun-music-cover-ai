@@ -1,252 +1,133 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A M T Music Cover AI</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aung Min Tun - Music Cover AI</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f0f1a;color:white;padding:14px}
-h1{text-align:center;color:#ffcc00;font-size:25px}
-h1 span{display:block;font-size:13px;color:#aaa;margin-top:8px}
-.card{background:#1e1e2e;padding:16px;border-radius:16px;margin:13px 0}
-label{font-size:17px;font-weight:bold}
-.upload{display:block;background:white;color:#111;padding:23px 10px;text-align:center;border-radius:13px;margin-top:12px;font-size:19px;font-weight:bold}
-input[type=file]{display:none}
-.btn{width:100%;padding:18px 8px;border:0;border-radius:13px;font-size:18px;font-weight:bold;margin-top:12px;display:block}
-.yellow{background:#ffcc00;color:#000}
-.green{background:#00e676;color:#000}
-.btn:disabled{opacity:.5}
-.preview{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin-top:12px;display:none}
-audio{width:100%;margin-top:12px}
-.small{font-size:13px;color:#aaa;text-align:center;line-height:1.8}
-#status{background:#292940;padding:14px;border-radius:10px;margin-top:12px}
-.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:12px}
-#bar{height:100%;width:0%;background:#00e676;transition:width .2s}
-#download{display:none;text-align:center;text-decoration:none}
-#result{width:100%;margin-top:12px;border-radius:12px;display:none}
-.info{background:#292940;padding:18px;border-radius:12px;text-align:center}
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{color:#ff4081}
+.card{background:#1e1e30;padding:18px;border-radius:16px;max-width:520px;margin:12px auto}
+input,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+input{background:#2a2a40;color:#fff}
+button{background:#ff4081;color:#fff;font-weight:bold;cursor:pointer}
+button:disabled{background:#555}
+#preview{width:100%;max-width:480px;border-radius:14px;display:none;margin:10px auto}
+#audioPlayer{width:100%;margin:10px 0}
+#status{color:#ffeb3b;margin:10px}
+video{width:100%;max-width:480px;border-radius:14px;display:none}
 </style>
 </head>
-
 <body>
-
-<h1>🎵 A M T Music Cover AI
-<span>🎬 MUSIC TO MP4 VIDEO MAKER</span>
-</h1>
+<h1>🎵 AUNG MIN TUN 🎵<br>Music Cover AI</h1>
 
 <div class="card">
-<label>1. 🎵 သီချင်းရွေးပါ</label>
-<label class="upload" for="song">📁 သီချင်းတင်ရန်</label>
-<input type="file" id="song" accept="audio/*">
-<div id="songName" class="small">သီချင်းမရွေးရသေးပါ</div>
-<audio id="audio" controls style="display:none"></audio>
-</div>
+  <h3>၁. သီချင်းရွေး (MP3 / WAV)</h3>
+  <input type="file" id="songInput" accept="audio/*">
+  <audio id="audioPlayer" controls></audio>
 
-<div class="card">
-<label>2. 🖼️ ကိုယ်ကြိုက်တဲ့ပုံတစ်ပုံရွေးပါ</label>
-<label class="upload" for="picture">📷 ပုံတင်ရန်</label>
-<input type="file" id="picture" accept="image/*">
-<img id="preview" class="preview">
-<div id="picName" class="small">ပုံမရွေးရသေးပါ</div>
+  <h3>၂. ပုံရွေး (Cover Photo)</h3>
+  <input type="file" id="imgInput" accept="image/*">
+  <img id="preview" alt="Cover">
+
+  <h3>၃. သီချင်းနာမည်</h3>
+  <input type="text" id="titleInput" placeholder="ဥပမာ - Aung Min Tun - Cover Song" value="AUNG MIN TUN - Music Cover">
+
+  <button id="makeBtn" disabled>🎬 သီချင်း + ပုံ တွဲပြီး Video လုပ်မယ်</button>
+  <button id="downloadBtn" style="display:none;background:#00c853">⬇️ Video Download လုပ်မယ်</button>
+  <p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး</p>
 </div>
 
 <div class="card">
-<label>3. 📱 Video Size</label>
-<div class="info" style="margin-top:12px">
-<h2 style="color:#00e676">9:16</h2>
-720 × 1280 Portrait Video
-<p class="small">TikTok / Reels / Shorts</p>
+  <h3>Preview</h3>
+  <video id="outVideo" controls playsinline></video>
+  <canvas id="canvas" width="720" height="720" style="display:none"></canvas>
 </div>
-</div>
-
-<div class="card">
-<label>4. ⚡ MP4 Video ဖန်တီးမယ်</label>
-
-<button class="btn yellow" id="create" type="button">
-🎬 CREATE MP4 VIDEO
-</button>
-
-<div class="progress">
-<div id="bar"></div>
-</div>
-
-<div id="status" class="small">
-သီချင်းနဲ့ပုံ အရင်ရွေးပါ။
-</div>
-
-<a id="download" class="btn green"
-download="AMT-Music-Video.mp4">
-⬇️ DOWNLOAD MP4 VIDEO
-</a>
-</div>
-
-<div class="card">
-<label>5. ✅ Video Output</label>
-<video id="result" controls playsinline></video>
-</div>
-
-<p class="small">
-Made by Aung Min Thu ❤️<br>
-A M T Music Cover AI
-</p>
-
-<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
 
 <script>
-const $ = id => document.getElementById(id);
+let songURL="", imgObj=null, recordedBlob=null;
+const songInput=document.getElementById('songInput');
+const imgInput=document.getElementById('imgInput');
+const preview=document.getElementById('preview');
+const audioPlayer=document.getElementById('audioPlayer');
+const makeBtn=document.getElementById('makeBtn');
+const downloadBtn=document.getElementById('downloadBtn');
+const status=document.getElementById('status');
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const outVideo=document.getElementById('outVideo');
 
-let songFile=null;
-let imageFile=null;
-let ffmpeg=null;
-let ready=false;
-let outputURL=null;
-
-function status(message){
- $('status').innerText=message;
+function checkReady(){
+  if(songURL && imgObj){ makeBtn.disabled=false; status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ"; }
 }
+songInput.onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  songURL=URL.createObjectURL(f);
+  audioPlayer.src=songURL;
+  checkReady();
+};
+imgInput.onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const url=URL.createObjectURL(f);
+  preview.src=url; preview.style.display='block';
+  imgObj=new Image();
+  imgObj.onload=()=>checkReady();
+  imgObj.src=url;
+};
 
-function progress(value){
- $('bar').style.width=value+'%';
-}
+makeBtn.onclick=async()=>{
+  status.textContent="Video လုပ်နေတယ်... သီချင်းဆုံးတဲ့ထိ စောင့်ပေး ⏳";
+  makeBtn.disabled=true;
 
-$('song').addEventListener('change',e=>{
- songFile=e.target.files[0];
- if(!songFile)return;
+  // Canvas ပေါ်မှာ ပုံ + စာသား ဆွဲ
+  function drawFrame(){
+    ctx.drawImage(imgObj,0,0,720,720);
+    ctx.fillStyle="rgba(0,0,0,0.55)";
+    ctx.fillRect(0,620,720,100);
+    ctx.fillStyle="#fff";
+    ctx.font="bold 32px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(document.getElementById('titleInput').value || "AUNG MIN TUN",360,670);
+    ctx.font="18px Arial";
+    ctx.fillText("🎵 Music Cover AI 🎵",360,700);
+  }
+  drawFrame();
+  const interval=setInterval(drawFrame,100);
 
- $('songName').innerText='✅ '+songFile.name;
- $('audio').src=URL.createObjectURL(songFile);
- $('audio').style.display='block';
- status('✅ သီချင်းရွေးပြီးပါပြီ။');
-});
+  const stream=canvas.captureStream(30);
+  const audioCtx=new AudioContext();
+  const src=audioCtx.createMediaElementSource(audioPlayer);
+  const dest=audioCtx.createMediaStreamDestination();
+  src.connect(dest); src.connect(audioCtx.destination);
+  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
 
-$('picture').addEventListener('change',e=>{
- imageFile=e.target.files[0];
- if(!imageFile)return;
+  const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus'});
+  let chunks=[];
+  recorder.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
+  recorder.onstop=()=>{
+    clearInterval(interval);
+    recordedBlob=new Blob(chunks,{type:'video/webm'});
+    const vURL=URL.createObjectURL(recordedBlob);
+    outVideo.src=vURL; outVideo.style.display='block';
+    downloadBtn.style.display='block';
+    status.textContent="ရပြီ ✅ အောက်မှာ Preview ကြည့်ပြီး Download လုပ်လို့ရပြီ";
+    makeBtn.disabled=false;
+  };
+  audioPlayer.currentTime=0;
+  await audioPlayer.play();
+  recorder.start();
+  audioPlayer.onended=()=>{ recorder.stop(); audioCtx.close(); };
+};
 
- $('preview').src=URL.createObjectURL(imageFile);
- $('preview').style.display='block';
- $('picName').innerText='✅ '+imageFile.name;
- status('✅ ပုံရွေးပြီးပါပြီ။');
-});
-
-async function loadEngine(){
-
- if(ready)return;
-
- if(typeof FFmpeg==='undefined'){
-  throw new Error('FFmpeg Library မရပါ။ Internet စစ်ပါ။');
- }
-
- status('⏳ Video Engine ဖွင့်နေပါတယ်...');
-
- ffmpeg=FFmpeg.createFFmpeg({
-  log:true,
-  corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'
- });
-
- await ffmpeg.load();
-
- ready=true;
-}
-
-async function createVideo(){
-
- if(!songFile){
-  alert('သီချင်းအရင်ရွေးပါ!');
-  return;
- }
-
- if(!imageFile){
-  alert('ပုံအရင်ရွေးပါ!');
-  return;
- }
-
- const btn=$('create');
-
- btn.disabled=true;
- btn.innerText='⏳ PROCESSING...';
- $('download').style.display='none';
- $('result').style.display='none';
- progress(0);
-
- try{
-
-  await loadEngine();
-
-  status('⏳ သီချင်းနဲ့ပုံ ပြင်ဆင်နေပါတယ်...');
-
-  ffmpeg.FS('writeFile','song.mp3',
-   await FFmpeg.fetchFile(songFile));
-
-  ffmpeg.FS('writeFile','cover.jpg',
-   await FFmpeg.fetchFile(imageFile));
-
-  ffmpeg.setProgress(({ratio})=>{
-   progress(Math.round(ratio*90));
-   status('🎬 MP4 ဖန်တီးနေပါတယ်... '+Math.round(ratio*100)+'%');
-  });
-
-  await ffmpeg.run(
-   '-loop','1',
-   '-framerate','30',
-   '-i','cover.jpg',
-   '-i','song.mp3',
-   '-map','0:v:0',
-   '-map','1:a:0',
-   '-vf','scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1',
-   '-c:v','libx264',
-   '-preset','ultrafast',
-   '-tune','stillimage',
-   '-crf','28',
-   '-pix_fmt','yuv420p',
-   '-r','30',
-   '-c:a','aac',
-   '-b:a','128k',
-   '-shortest',
-   '-movflags','+faststart',
-   'AMT-Music-Video.mp4'
-  );
-
-  status('⏳ Download ဖိုင် ပြင်ဆင်နေပါတယ်...');
-
-  const data=ffmpeg.FS('readFile','AMT-Music-Video.mp4');
-
-  const blob=new Blob([data.buffer],{type:'video/mp4'});
-
-  if(outputURL)URL.revokeObjectURL(outputURL);
-
-  outputURL=URL.createObjectURL(blob);
-
-  $('result').src=outputURL;
-  $('result').style.display='block';
-
-  $('download').href=outputURL;
-  $('download').style.display='block';
-
-  progress(100);
-
-  status('✅ MP4 အောင်မြင်ပါပြီ။ အစိမ်းရောင် Download ကိုနှိပ်ပါ။');
-
- }catch(error){
-
-  console.error(error);
-  status('❌ ERROR: '+error.message);
-  alert('Video Error: '+error.message);
-
- }finally{
-
-  btn.disabled=false;
-  btn.innerText='🎬 CREATE MP4 VIDEO';
-
- }
-
-}
-
-$('create').addEventListener('click',createVideo);
-
+downloadBtn.onclick=()=>{
+  if(!recordedBlob) return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(recordedBlob);
+  a.download=(document.getElementById('titleInput').value||'aung-min-tun-cover')+'.webm';
+  a.click();
+  status.textContent="Download ပြီးပြီ ✅ TikTok / FB / YouTube တင်လို့ရပြီ";
+};
 </script>
 </body>
 </html>
