@@ -1,82 +1,293 @@
+
 <!DOCTYPE html>
 <html lang="my">
-<head><meta charset="UTF-8">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A M T Music Cover AI</title>
+
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f0f1a;color:#fff;padding:14px}
-h1{text-align:center;color:#ffcc00;font-size:28px}h1 span{font-size:13px;color:#aaa;display:block;margin-top:5px}
-.card{background:#1e1e2e;padding:16px;border-radius:16px;margin:12px 0}
-label{font-weight:bold;font-size:18px}
-.big-upload{display:block;background:#fff;color:#000;text-align:center;padding:28px 10px;border-radius:16px;font-size:22px;font-weight:bold;margin-top:12px}
-.big-upload span{display:block;font-size:15px;font-weight:normal;margin-top:6px;color:#333}
+body{margin:0;background:#0f0f1a;color:white;padding:14px}
+h1{text-align:center;color:#ffcc00;font-size:25px}
+h1 span{display:block;font-size:13px;color:#aaa;margin-top:8px}
+.card{background:#1e1e2e;padding:16px;border-radius:16px;margin:13px 0}
+label{font-size:17px;font-weight:bold}
+.upload{display:block;background:white;color:#111;padding:23px 10px;
+text-align:center;border-radius:13px;margin-top:12px;font-size:19px;font-weight:bold}
 input[type=file]{display:none}
-.btn{width:100%;padding:22px 10px;border:none;border-radius:16px;font-weight:bold;font-size:21px;margin-top:12px}
-.yellow{background:#ffcc00;color:#000}.green{background:#00e676;color:#000}.red{background:#ff1744;color:#fff}.purple{background:#9c27b0;color:#fff}
-audio{width:100%;margin-top:12px;height:54px}
-.small{font-size:14px;color:#aaa;text-align:center}
-.freddie{background:#ffcc00;color:#000;padding:18px;border-radius:14px;text-align:center;font-weight:bold;font-size:22px}.freddie span{font-size:14px;font-weight:normal;display:block;margin-top:4px}
-.songname{background:#2a2a3e;padding:14px;border-radius:12px;margin-top:12px;font-size:17px;text-align:center}
-.my-song{background:#2a2a3e;padding:14px;border-radius:14px;margin:10px 0}.my-song b{font-size:17px}.my-song audio{height:46px}
-.mini{display:flex;gap:8px;margin-top:8px}.mini a,.mini button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;color:#000}.mini .d{background:#00e676}.mini .p{background:#fff}
-.full{background:#00e676;color:#000;padding:12px;border-radius:10px;text-align:center;font-weight:bold;font-size:18px;margin-top:10px}
+.btn{width:100%;padding:17px 8px;border:0;border-radius:13px;
+font-size:18px;font-weight:bold;margin-top:12px}
+.yellow{background:#ffcc00;color:#000}
+.green{background:#00e676;color:#000}
+.purple{background:#9c27b0;color:white}
+.preview{width:100%;max-height:360px;object-fit:contain;
+border-radius:12px;margin-top:12px;display:none}
+audio{width:100%;margin-top:12px}
+.small{font-size:13px;color:#aaa;text-align:center;line-height:1.7}
+#status{background:#292940;padding:12px;border-radius:10px;margin-top:12px}
+#download{display:none;text-align:center;text-decoration:none}
+.progress{height:12px;background:#333;border-radius:20px;
+overflow:hidden;margin-top:12px}
+#bar{height:100%;width:0%;background:#00e676}
 </style>
 </head>
+
 <body>
-<h1>🎵 A M T Music Cover AI<span>Freddie Mercury အသံအစစ် နဲ့ ချိတ်ပြီးသား</span></h1>
+
+<h1>🎵 A M T Music Cover AI
+<span>🎬 Music to MP4 Video Maker</span></h1>
+
 <div class="card">
-<label>1. 🎵 သီချင်း ရွေးပါ</label>
-<label class="big-upload" for="up">📁 ဒီကို နှိပ်ပြီး သီချင်း ရွေးပါ<span>သီချင်း အပြည့် တင်လို့ရတယ်</span></label>
-<input type="file" id="up" accept="audio/*">
-<div id="list"></div><audio id="orig" controls style="display:none"></audio>
-<div id="durationBox" class="full" style="display:none"></div>
+<label>1. 🎵 သီချင်း MP3 ရွေးပါ</label>
+<label class="upload" for="song">
+📁 သီချင်းတင်ရန်
+</label>
+<input type="file" id="song" accept="audio/*">
+
+<div id="songName" class="small">သီချင်းမရွေးရသေးပါ</div>
+<audio id="audio" controls style="display:none"></audio>
 </div>
+
 <div class="card">
-<label>2. 🎤 Freddie Mercury - ချိတ်ပြီးသား!</label><br><br>
-<div class="freddie">👑 Freddie Mercury - CONNECTED<span>✅ အသံအစစ် ရဖို့ အောက်က အနီ ခလုတ်ကို နှိပ်ပါ!</span></div>
+<label>2. 🖼️ ကိုယ်ကြိုက်တဲ့ပုံတစ်ပုံ ရွေးပါ</label>
+<label class="upload" for="picture">
+📷 ပုံတင်ရန်
+</label>
+<input type="file" id="picture" accept="image/*">
+<img id="preview" class="preview">
+<div id="picName" class="small">ပုံမရွေးရသေးပါ</div>
 </div>
+
 <div class="card">
-<label>3. ⚡ Freddie အသံအစစ် နဲ့ ပြောင်းဖို့</label>
-<p class="small">⚠️ အဝါ ခလုတ်က အစမ်း ဖွင့်ပြရုံပဲ - အသံ မပြောင်းဘူး! အသံအစစ်က အနီ ခလုတ်မှ ရမယ်!</p>
-<button class="btn yellow" onclick="preview()">▶️ အစမ်း ဖွင့်ကြည့်မယ်<br>(အသံ မပြောင်းသေးဘူး - အစမ်းပဲ)</button>
-<button class="btn red" onclick="connectFreddie()">👑 Freddie Mercury အသံနဲ့ ချိတ်မယ်<br>အသံအစစ် ပြောင်းဖို့ ဒါကို နှိပ်ပါ!</button>
-<p id="freddieStatus" class="small">အနီ ခလုတ်နှိပ်ရင် Freddie Voice Site ပွင့်မယ်!</p>
-<button class="btn purple" onclick="openRVC()">🚀 RVC + Freddie Model နဲ့ ပြောင်းမယ်<br>(Model Link Auto Copy ဖြစ်မယ်)</button>
-<audio id="freddieAudio" controls style="display:none"></audio>
-<p id="status" class="small">သီချင်း အရင် ရွေးပါ!</p>
-<a id="dl" class="btn green" style="display:block;text-decoration:none;text-align:center;opacity:0.4" download="A-M-T-Song.mp3">⬇️ Download လုပ်မယ်</a>
+<label>3. 📱 Video Size</label>
+<div style="background:#292940;padding:18px;border-radius:12px;
+text-align:center;margin-top:12px">
+<h2 style="color:#00e676;margin:5px">9:16</h2>
+720 × 1280 Portrait Video
+<p class="small">TikTok / Reels / Shorts</p>
 </div>
+</div>
+
 <div class="card">
-<label>4. 🎧 ဖန်တီးပြီးသား သီချင်းများ</label>
-<div id="myList"><p class="small">မရှိသေးဘူး!</p></div>
+<label>4. ⚡ MP4 Video ဖန်တီးမယ်</label>
+<button class="btn yellow" id="create" onclick="createVideo()">
+🎬 CREATE MP4 VIDEO
+</button>
+<div class="progress">
+<div id="bar"></div>
 </div>
+<div id="status" class="small">
+သီချင်းနဲ့ပုံ အရင်ရွေးပါ။
+</div>
+
+<a id="download" class="btn green" download="AMT-Music-Video.mp4">
+⬇️ DOWNLOAD MP4 VIDEO
+</a>
+</div>
+
 <div class="card">
-<label>📖 Freddie အသံအစစ် ဘယ်လို ရမလဲ?</label>
-<p class="small" style="text-align:left;line-height:1.8">1. အနီ ခလုတ် <b>👑 Freddie Mercury အသံနဲ့ ချိတ်မယ်</b> ကို နှိပ်ပါ<br>2. Freddie Voice Site ပွင့်လာမယ်<br>3. <b>Upload Song</b> နှိပ်ပြီး သီချင်း တင်ပါ<br>4. Voice = <b>Freddie Mercury</b> ရွေးပါ<br>5. <b>Generate</b> နှိပ်ပြီး 1-2 မိနစ် စောင့်ပါ<br>6. Freddie အသံနဲ့ ရလာမယ် - <b>Download</b> လုပ်ပါ!</p>
+<label>✅ Video Output</label>
+<video id="result" controls playsinline
+style="width:100%;margin-top:12px;border-radius:12px;display:none">
+</video>
 </div>
-<p class="small">Made by Aung Min Thu ❤️ A M T Music Cover AI</p>
-<script>
-let curUrl=null,curName='song',count=0;
-let freddieLink='https://huggingface.co/binant/Freddie_Mercury__RVC_-_700_Epochs_/resolve/main/model.pth';
-document.getElementById('up').addEventListener('change',e=>{
-let f=e.target.files[0];if(!f)return;curName=f.name;curUrl=URL.createObjectURL(f);
-let a=document.getElementById('orig');a.src=curUrl;a.style.display='block';
-a.onloadedmetadata=()=>{let m=Math.floor(a.duration/60),s=Math.floor(a.duration%60);document.getElementById('durationBox').style.display='block';document.getElementById('durationBox').innerText='✅ FULL - '+m+':'+(s<10?'0':'')+s+' - အပြည့်!';};
-document.getElementById('list').innerHTML='<div class="songname">🎵 '+f.name+'<br>✅ ရွေးပြီးပြီ!</div>';
-document.getElementById('status').innerText='✅ သီချင်း ရွေးပြီးပြီ! အနီ ခလုတ်ကို နှိပ်ပါ!';
-let d=document.getElementById('dl');d.href=curUrl;d.style.opacity='1';});
-function preview(){
-if(!curUrl){alert('အရင် သီချင်း ရွေးပါ!');return;}
-let a=document.getElementById('freddieAudio');a.src=curUrl;a.style.display='block';a.play();
-document.getElementById('status').innerText='⚠️ ဒါက အစမ်း ဖွင့်ပြရုံပဲ - အသံ မပြောင်းသေးဘူး! အသံအစစ်က အနီ ခလုတ်မှ ရမယ်!';}
-function connectFreddie(){
-document.getElementById('freddieStatus').innerText='✅ Freddie Voice Site ကို ဖွင့်နေပြီ! အဲ့ဒီမှာ သီချင်း တင်ပြီး Freddie နဲ့ ပြောင်းပါ!';
-window.open('https://voicechange.io/voice/freddie-mercury','_blank');}
-function openRVC(){
-navigator.clipboard.writeText(freddieLink);
-document.getElementById('freddieStatus').innerText='✅ Freddie Model Link Copy ပြီးပြီ! RVC မှာ Paste လုပ်ပါ!';
-window.open('https://huggingface.co/spaces/r3gm/rvc_zero','_blank');}
+
+<p class="small">Made by Aung Min Thu ❤️<br>
+A M T Music Cover AI</p>
+
+<script type="module">
+
+import { FFmpeg } from
+'https://esm.sh/@ffmpeg/ffmpeg@0.12.10';
+
+import { toBlobURL } from
+'https://esm.sh/@ffmpeg/util@0.12.1';
+
+const ffmpeg = new FFmpeg();
+
+let songFile = null;
+let imageFile = null;
+let loaded = false;
+let outputURL = null;
+
+const songInput = document.getElementById('song');
+const pictureInput = document.getElementById('picture');
+
+songInput.onchange = e => {
+ songFile = e.target.files[0];
+ if(!songFile) return;
+
+ document.getElementById('songName').innerText =
+ '✅ ' + songFile.name;
+
+ const audio = document.getElementById('audio');
+ audio.src = URL.createObjectURL(songFile);
+ audio.style.display = 'block';
+};
+
+pictureInput.onchange = e => {
+ imageFile = e.target.files[0];
+ if(!imageFile) return;
+
+ const img = document.getElementById('preview');
+ img.src = URL.createObjectURL(imageFile);
+ img.style.display = 'block';
+
+ document.getElementById('picName').innerText =
+ '✅ ' + imageFile.name;
+};
+
+function status(msg){
+ document.getElementById('status').innerText = msg;
+}
+
+function progress(value){
+ document.getElementById('bar').style.width =
+ Math.max(0,Math.min(100,value)) + '%';
+}
+
+async function loadEngine(){
+
+ if(loaded) return;
+
+ status('⏳ Video Engine Loading...');
+
+ const base =
+ 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+
+ await ffmpeg.load({
+  coreURL: await toBlobURL(
+   base + '/ffmpeg-core.js','text/javascript'
+  ),
+  wasmURL: await toBlobURL(
+   base + '/ffmpeg-core.wasm','application/wasm'
+  )
+ });
+
+ loaded = true;
+}
+
+async function createVideo(){
+
+ if(!songFile){
+  alert('သီချင်း MP3 အရင်ရွေးပါ!');
+  return;
+ }
+
+ if(!imageFile){
+  alert('ကိုယ်ကြိုက်တဲ့ပုံ အရင်ရွေးပါ!');
+  return;
+ }
+
+ const button = document.getElementById('create');
+ const download = document.getElementById('download');
+
+ button.disabled = true;
+ download.style.display = 'none';
+ progress(0);
+
+ try{
+
+  await loadEngine();
+
+  status('⏳ သီချင်းနဲ့ပုံ Upload လုပ်နေပါတယ်...');
+
+  const songExt =
+   songFile.name.split('.').pop().toLowerCase();
+
+  const imgExt =
+   imageFile.name.split('.').pop().toLowerCase();
+
+  const inputSong = 'input.' + songExt;
+  const inputImage = 'cover.' + imgExt;
+
+  await ffmpeg.writeFile(
+   inputSong,
+   new Uint8Array(await songFile.arrayBuffer())
+  );
+
+  await ffmpeg.writeFile(
+   inputImage,
+   new Uint8Array(await imageFile.arrayBuffer())
+  );
+
+  status('🎬 9:16 MP4 Video ဖန်တီးနေပါတယ်...');
+
+  const onProgress = ({progress:p}) => {
+   progress(p * 100);
+   status('🎬 Video ဖန်တီးနေပါတယ်... ' +
+   Math.round(p*100) + '%');
+  };
+
+  ffmpeg.on('progress',onProgress);
+
+  await ffmpeg.exec([
+   '-loop','1',
+   '-framerate','30',
+   '-i',inputImage,
+   '-i',inputSong,
+
+   '-map','0:v:0',
+   '-map','1:a:0',
+
+   '-vf',
+   'scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1',
+
+   '-c:v','libx264',
+   '-preset','ultrafast',
+   '-tune','stillimage',
+   '-pix_fmt','yuv420p',
+   '-r','30',
+
+   '-c:a','aac',
+   '-b:a','192k',
+
+   '-shortest',
+   '-movflags','+faststart',
+
+   'AMT-Music-Video.mp4'
+  ]);
+
+  ffmpeg.off('progress',onProgress);
+
+  status('⏳ MP4 Download ဖိုင် ပြင်ဆင်နေပါတယ်...');
+
+  const data = await ffmpeg.readFile(
+   'AMT-Music-Video.mp4'
+  );
+
+  const blob = new Blob([data.buffer],{
+   type:'video/mp4'
+  });
+
+  if(outputURL) URL.revokeObjectURL(outputURL);
+
+  outputURL = URL.createObjectURL(blob);
+
+  const result = document.getElementById('result');
+  result.src = outputURL;
+  result.style.display = 'block';
+
+  download.href = outputURL;
+  download.style.display = 'block';
+
+  progress(100);
+  status('✅ MP4 Video အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ!');
+
+  download.click();
+
+ }catch(error){
+
+  console.error(error);
+  status('❌ မအောင်မြင်ပါ။ Internet သို့မဟုတ် ဖိုင်အရွယ်အစားကို စစ်ပါ။');
+  alert('MP4 ဖန်တီးရာတွင် Error ဖြစ်နေပါတယ်။ ထပ်စမ်းကြည့်ပါ။');
+
+ }finally{
+  button.disabled = false;
+ }
+}
+
 </script>
 </body>
-  </html>
+</html>
