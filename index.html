@@ -17,32 +17,33 @@ label{font-size:17px;font-weight:bold}
 text-align:center;border-radius:13px;margin-top:12px;font-size:19px;font-weight:bold}
 input[type=file]{display:none}
 .btn{width:100%;padding:17px 8px;border:0;border-radius:13px;
-font-size:18px;font-weight:bold;margin-top:12px}
+font-size:18px;font-weight:bold;margin-top:12px;display:block}
 .yellow{background:#ffcc00;color:#000}
 .green{background:#00e676;color:#000}
-.purple{background:#9c27b0;color:white}
+.btn:disabled{opacity:.5}
 .preview{width:100%;max-height:360px;object-fit:contain;
 border-radius:12px;margin-top:12px;display:none}
 audio{width:100%;margin-top:12px}
 .small{font-size:13px;color:#aaa;text-align:center;line-height:1.7}
-#status{background:#292940;padding:12px;border-radius:10px;margin-top:12px}
-#download{display:none;text-align:center;text-decoration:none}
+#status{background:#292940;padding:14px;border-radius:10px;margin-top:12px}
 .progress{height:12px;background:#333;border-radius:20px;
 overflow:hidden;margin-top:12px}
-#bar{height:100%;width:0%;background:#00e676}
+#bar{height:100%;width:0%;background:#00e676;transition:width .2s}
+#download{display:none;text-align:center;text-decoration:none}
+#result{width:100%;margin-top:12px;border-radius:12px;display:none}
+.info{background:#292940;padding:18px;border-radius:12px;text-align:center}
 </style>
 </head>
 
 <body>
 
 <h1>🎵 A M T Music Cover AI
-<span>🎬 Music to MP4 Video Maker</span></h1>
+<span>🎬 Music to MP4 Video Maker</span>
+</h1>
 
 <div class="card">
-<label>1. 🎵 သီချင်း MP3 ရွေးပါ</label>
-<label class="upload" for="song">
-📁 သီချင်းတင်ရန်
-</label>
+<label>1. 🎵 သီချင်း ရွေးပါ</label>
+<label class="upload" for="song">📁 သီချင်းတင်ရန်</label>
 <input type="file" id="song" accept="audio/*">
 
 <div id="songName" class="small">သီချင်းမရွေးရသေးပါ</div>
@@ -51,18 +52,16 @@ overflow:hidden;margin-top:12px}
 
 <div class="card">
 <label>2. 🖼️ ကိုယ်ကြိုက်တဲ့ပုံတစ်ပုံ ရွေးပါ</label>
-<label class="upload" for="picture">
-📷 ပုံတင်ရန်
-</label>
+<label class="upload" for="picture">📷 ပုံတင်ရန်</label>
 <input type="file" id="picture" accept="image/*">
+
 <img id="preview" class="preview">
 <div id="picName" class="small">ပုံမရွေးရသေးပါ</div>
 </div>
 
 <div class="card">
 <label>3. 📱 Video Size</label>
-<div style="background:#292940;padding:18px;border-radius:12px;
-text-align:center;margin-top:12px">
+<div class="info" style="margin-top:12px">
 <h2 style="color:#00e676;margin:5px">9:16</h2>
 720 × 1280 Portrait Video
 <p class="small">TikTok / Reels / Shorts</p>
@@ -71,162 +70,200 @@ text-align:center;margin-top:12px">
 
 <div class="card">
 <label>4. ⚡ MP4 Video ဖန်တီးမယ်</label>
-<button class="btn yellow" id="create" onclick="createVideo()">
+
+<button class="btn yellow" id="create" type="button">
 🎬 CREATE MP4 VIDEO
 </button>
+
 <div class="progress">
 <div id="bar"></div>
 </div>
+
 <div id="status" class="small">
-သီချင်းနဲ့ပုံ အရင်ရွေးပါ။
+သီချင်းနဲ့ ပုံ အရင်ရွေးပါ။
 </div>
 
-<a id="download" class="btn green" download="AMT-Music-Video.mp4">
+<a id="download" class="btn green"
+download="AMT-Music-Video.mp4">
 ⬇️ DOWNLOAD MP4 VIDEO
 </a>
 </div>
 
 <div class="card">
-<label>✅ Video Output</label>
-<video id="result" controls playsinline
-style="width:100%;margin-top:12px;border-radius:12px;display:none">
-</video>
+<label>5. ✅ Video Output</label>
+<video id="result" controls playsinline></video>
 </div>
 
-<p class="small">Made by Aung Min Thu ❤️<br>
-A M T Music Cover AI</p>
+<p class="small">
+Made by Aung Min Thu ❤️<br>
+A M T Music Cover AI
+</p>
 
-<script type="module">
+<script>
 
-import { FFmpeg } from
-'https://esm.sh/@ffmpeg/ffmpeg@0.12.10';
-
-import { toBlobURL } from
-'https://esm.sh/@ffmpeg/util@0.12.1';
-
-const ffmpeg = new FFmpeg();
+const $ = id => document.getElementById(id);
 
 let songFile = null;
 let imageFile = null;
-let loaded = false;
+let ffmpeg = null;
+let engineReady = false;
 let outputURL = null;
 
-const songInput = document.getElementById('song');
-const pictureInput = document.getElementById('picture');
-
-songInput.onchange = e => {
- songFile = e.target.files[0];
- if(!songFile) return;
-
- document.getElementById('songName').innerText =
- '✅ ' + songFile.name;
-
- const audio = document.getElementById('audio');
- audio.src = URL.createObjectURL(songFile);
- audio.style.display = 'block';
-};
-
-pictureInput.onchange = e => {
- imageFile = e.target.files[0];
- if(!imageFile) return;
-
- const img = document.getElementById('preview');
- img.src = URL.createObjectURL(imageFile);
- img.style.display = 'block';
-
- document.getElementById('picName').innerText =
- '✅ ' + imageFile.name;
-};
-
-function status(msg){
- document.getElementById('status').innerText = msg;
+function showStatus(message){
+ $('status').innerText = message;
 }
 
-function progress(value){
- document.getElementById('bar').style.width =
+function setProgress(value){
+ $('bar').style.width =
  Math.max(0,Math.min(100,value)) + '%';
 }
 
+function extension(file){
+ const name = file.name;
+ const dot = name.lastIndexOf('.');
+ return dot >= 0 ? name.substring(dot+1).toLowerCase() : '';
+}
+
+// SONG
+
+$('song').addEventListener('change',e=>{
+
+ songFile = e.target.files[0];
+ if(!songFile) return;
+
+ $('songName').innerText =
+ '✅ ' + songFile.name;
+
+ $('audio').src = URL.createObjectURL(songFile);
+ $('audio').style.display = 'block';
+
+ showStatus('✅ သီချင်းရွေးပြီးပါပြီ။');
+
+});
+
+// IMAGE
+
+$('picture').addEventListener('change',e=>{
+
+ imageFile = e.target.files[0];
+ if(!imageFile) return;
+
+ $('preview').src = URL.createObjectURL(imageFile);
+ $('preview').style.display = 'block';
+
+ $('picName').innerText =
+ '✅ ' + imageFile.name;
+
+ showStatus('✅ ပုံရွေးပြီးပါပြီ။');
+
+});
+
+// LOAD ENGINE
+
 async function loadEngine(){
 
- if(loaded) return;
+ if(engineReady) return;
 
- status('⏳ Video Engine Loading...');
+ showStatus('⏳ Video Engine Loading...');
+
+ const {FFmpeg} = await import(
+ 'https://esm.sh/@ffmpeg/ffmpeg@0.12.10'
+ );
+
+ const {toBlobURL} = await import(
+ 'https://esm.sh/@ffmpeg/util@0.12.1'
+ );
+
+ ffmpeg = new FFmpeg();
 
  const base =
- 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+ 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd';
+
+ const coreURL = await toBlobURL(
+ base + '/ffmpeg-core.js',
+ 'text/javascript'
+ );
+
+ const wasmURL = await toBlobURL(
+ base + '/ffmpeg-core.wasm',
+ 'application/wasm'
+ );
 
  await ffmpeg.load({
-  coreURL: await toBlobURL(
-   base + '/ffmpeg-core.js','text/javascript'
-  ),
-  wasmURL: await toBlobURL(
-   base + '/ffmpeg-core.wasm','application/wasm'
-  )
+ coreURL,
+ wasmURL
  });
 
- loaded = true;
+ engineReady = true;
 }
+
+// CREATE VIDEO
 
 async function createVideo(){
 
  if(!songFile){
-  alert('သီချင်း MP3 အရင်ရွေးပါ!');
+  alert('သီချင်းအရင်ရွေးပါ!');
   return;
  }
 
  if(!imageFile){
-  alert('ကိုယ်ကြိုက်တဲ့ပုံ အရင်ရွေးပါ!');
+  alert('ပုံအရင်ရွေးပါ!');
   return;
  }
 
- const button = document.getElementById('create');
- const download = document.getElementById('download');
+ const button = $('create');
 
  button.disabled = true;
- download.style.display = 'none';
- progress(0);
+ button.innerText = '⏳ PROCESSING...';
+
+ $('download').style.display = 'none';
+ $('result').style.display = 'none';
+
+ setProgress(0);
+
+ let handler = null;
 
  try{
 
   await loadEngine();
 
-  status('⏳ သီချင်းနဲ့ပုံ Upload လုပ်နေပါတယ်...');
+  showStatus('⏳ ဖိုင်များပြင်ဆင်နေပါတယ်...');
 
-  const songExt =
-   songFile.name.split('.').pop().toLowerCase();
+  const songExt = extension(songFile);
+  const imageExt = extension(imageFile);
 
-  const imgExt =
-   imageFile.name.split('.').pop().toLowerCase();
-
-  const inputSong = 'input.' + songExt;
-  const inputImage = 'cover.' + imgExt;
+  const songName = 'amt-song.' + songExt;
+  const imageName = 'amt-cover.' + imageExt;
 
   await ffmpeg.writeFile(
-   inputSong,
+   songName,
    new Uint8Array(await songFile.arrayBuffer())
   );
 
   await ffmpeg.writeFile(
-   inputImage,
+   imageName,
    new Uint8Array(await imageFile.arrayBuffer())
   );
 
-  status('🎬 9:16 MP4 Video ဖန်တီးနေပါတယ်...');
+  showStatus('🎬 MP4 Video ဖန်တီးနေပါတယ်...');
 
-  const onProgress = ({progress:p}) => {
-   progress(p * 100);
-   status('🎬 Video ဖန်တီးနေပါတယ်... ' +
-   Math.round(p*100) + '%');
+  handler = ({progress:p})=>{
+   setProgress(p*100);
+   showStatus(
+    '🎬 Video ဖန်တီးနေပါတယ်... ' +
+    Math.round(p*100) + '%'
+   );
   };
 
-  ffmpeg.on('progress',onProgress);
+  ffmpeg.on('progress',handler);
 
-  await ffmpeg.exec([
+  const code = await ffmpeg.exec([
+
    '-loop','1',
    '-framerate','30',
-   '-i',inputImage,
-   '-i',inputSong,
+   '-i',imageName,
+
+   '-i',songName,
 
    '-map','0:v:0',
    '-map','1:a:0',
@@ -237,56 +274,86 @@ async function createVideo(){
    '-c:v','libx264',
    '-preset','ultrafast',
    '-tune','stillimage',
+   '-crf','28',
    '-pix_fmt','yuv420p',
    '-r','30',
 
    '-c:a','aac',
-   '-b:a','192k',
+   '-b:a','128k',
 
    '-shortest',
    '-movflags','+faststart',
 
    'AMT-Music-Video.mp4'
+
   ]);
 
-  ffmpeg.off('progress',onProgress);
+  ffmpeg.off('progress',handler);
+  handler = null;
 
-  status('⏳ MP4 Download ဖိုင် ပြင်ဆင်နေပါတယ်...');
+  if(code !== 0){
+   throw new Error('FFmpeg error: '+code);
+  }
+
+  showStatus('⏳ MP4 ဖိုင်ပြင်ဆင်နေပါတယ်...');
 
   const data = await ffmpeg.readFile(
    'AMT-Music-Video.mp4'
   );
 
-  const blob = new Blob([data.buffer],{
+  const blob = new Blob([data],{
    type:'video/mp4'
   });
 
-  if(outputURL) URL.revokeObjectURL(outputURL);
+  if(outputURL){
+   URL.revokeObjectURL(outputURL);
+  }
 
   outputURL = URL.createObjectURL(blob);
 
-  const result = document.getElementById('result');
-  result.src = outputURL;
-  result.style.display = 'block';
+  // VIDEO PREVIEW
 
-  download.href = outputURL;
-  download.style.display = 'block';
+  $('result').src = outputURL;
+  $('result').style.display = 'block';
 
-  progress(100);
-  status('✅ MP4 Video အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ!');
+  // DOWNLOAD
 
-  download.click();
+  $('download').href = outputURL;
+  $('download').download = 'AMT-Music-Video.mp4';
+  $('download').style.display = 'block';
+
+  setProgress(100);
+
+  showStatus(
+   '✅ MP4 Video ပြီးပါပြီ။ အောက်က Download ကိုနှိပ်ပါ။'
+  );
 
  }catch(error){
 
   console.error(error);
-  status('❌ မအောင်မြင်ပါ။ Internet သို့မဟုတ် ဖိုင်အရွယ်အစားကို စစ်ပါ။');
-  alert('MP4 ဖန်တီးရာတွင် Error ဖြစ်နေပါတယ်။ ထပ်စမ်းကြည့်ပါ။');
+
+  showStatus(
+   '❌ ERROR: ' + error.message
+  );
+
+  alert('Video Error: '+error.message);
 
  }finally{
+
+  if(handler && ffmpeg){
+   ffmpeg.off('progress',handler);
+  }
+
   button.disabled = false;
+  button.innerText = '🎬 CREATE MP4 VIDEO';
+
  }
+
 }
+
+// BUTTON EVENT
+
+$('create').addEventListener('click',createVideo);
 
 </script>
 </body>
