@@ -1,128 +1,93 @@
-<!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMT Music Cover AI - AUNG MIN THU</title><style>*{box-sizing:border-box}body{margin:0;background:#0b0b18;color:#fff;font-family:Arial;text-align:center;padding:16px}h1{font-size:30px;line-height:1.2}h1 span{color:#ff4081}.card{background:#1a1a2e;padding:18px;border-radius:22px;max-width:520px;margin:14px auto}h3{text-align:left;margin:16px 0 8px}.upload-box{display:flex;align-items:center;gap:14px;background:#23233d;border:2px solid #ff4081;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;text-align:left}.upload-box.img-box{border-color:#00e5ff}.icon-circle{width:56px;height:56px;min-width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:#ff4081}.img-box .icon-circle{background:#00b8d4}.box-text b{font-size:19px;display:block}.box-text span{font-size:13px;color:#bbb}.file-name{font-size:12px;color:#ffe082;margin-top:4px;word-break:break-all}input[type=file]{display:none}input[type=text],input[type=number]{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#23233d;color:#fff;font-size:16px;text-align:center}button{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:none;font-size:17px;font-weight:bold;cursor:pointer}#makeBtn{background:linear-gradient(90deg,#ff4081,#ff9100);color:#fff}#downloadBtn{background:#00c853;color:#fff}#downloadBtn:disabled{background:#555;color:#bbb}#listenBtn{background:#00b0ff;color:#fff;display:none}#preview{width:100%;border-radius:16px;display:none;margin:12px auto;border:3px solid #00e5ff}#audioPlayer{width:100%;margin:10px 0;display:none;background:#23233d;border-radius:12px}video{width:100%;max-width:360px;border-radius:16px;display:none;background:#000}#status{color:#ffeb3b;margin:10px}.placeholder{background:#23233d;border:2px dashed #555;border-radius:16px;padding:20px;color:#aaa;font-size:14px}.footer{color:#ff4081;font-size:20px;font-weight:bold;margin-top:22px}.footer small{display:block;color:#888;font-size:13px;font-weight:normal}canvas{display:none}#waveCanvas{display:block;width:100%;height:90px;background:#0b0b18;border-radius:12px}</style></head><body><h1>🎵 <span>AUNG MIN THU</span> 🎵<br>Music Cover AI</h1><p>⚡ သီချင်း + ပုံ = 9:16 Video</p><div class="card"><h3>၁. သီချင်းရွေး</h3><label class="upload-box" for="songInput"><div class="icon-circle">🎵</div><div class="box-text"><b>သီချင်းထည့်ရန်</b><span>MP3 / WAV • နှိပ်ပြီး ရွေးပါ</span><div class="file-name" id="songName">သီချင်း မရွေးရသေးဘူး</div></div></label><input type="file" id="songInput" accept="audio/*"><audio id="audioPlayer" controls></audio><button id="listenBtn">▶️ သီချင်းပြန်နားထောင်မယ်</button><h3>၂. ပုံရွေး</h3><label class="upload-box img-box" for="imgInput"><div class="icon-circle">🖼️</div><div class="box-text"><b>ပုံထည့်ရန်</b><span>Cover Photo • နှိပ်ပြီး ရွေးပါ</span><div class="file-name" id="imgName">ပုံ မရွေးရသေးဘူး</div></div></label><input type="file" id="imgInput" accept="image/*"><img id="preview" alt="Cover"><h3>၃. သီချင်းနာမည်</h3><input type="text" id="titleInput" value="AUNG MIN THU - Music Cover"><button id="makeBtn">🎬 9:16 Video ဖန်တီးမယ်</button><button id="downloadBtn" disabled>⬇️ 9:16 Video Download လုပ်မယ်</button><p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး</p></div><div class="card"><h3>၄. ✅ ဖန်တီးထားတာ ပြန်နားထောင် / ကြည့်</h3><div id="noVideo" class="placeholder">Video မဖန်တီးရသေးဘူး<br>အပေါ်မှာ သီချင်း + ပုံ ရွေးပြီး<br>🎬 ခလုတ် နှိပ်လိုက်ပါ</div><video id="outVideo" controls playsinline></video><canvas id="canvas" width="720" height="1280"></canvas><p id="videoStatus" style="color:#a5ff8a"></p></div><p class="footer">AMT MUSIC COVER AI<small>Made by Aung Min Thu ❤️</small></p><script>let songURL="",imgObj=null,recordedBlob=null;const songInput=document.getElementById('songInput');const imgInput=document.getElementById('imgInput');const preview=document.getElementById('preview');const audioPlayer=document.getElementById('audioPlayer');const makeBtn=document.getElementById('makeBtn');const downloadBtn=document.getElementById('downloadBtn');const listenBtn=document.getElementById('listenBtn');const status=document.getElementById('status');const canvas=document.getElementById('canvas');const ctx=canvas.getContext('2d');const outVideo=document.getElementById('outVideo');function checkReady(){if(songURL&&imgObj){status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ";}}songInput.onchange=e=>{const f=e.target.files[0];if(!f)return;document.getElementById('songName').textContent="✅ "+f.name;songURL=URL.createObjectURL(f);audioPlayer.src=songURL;audioPlayer.style.display='block';listenBtn.style.display='block';checkReady();};imgInput.onchange=e=>{const f=e.target.files[0];if(!f)return;document.getElementById('imgName').textContent="✅ "+f.name;const url=URL.createObjectURL(f);preview.src=url;preview.style.display='block';imgObj=new Image();imgObj.onload=()=>checkReady();imgObj.src=url;};listenBtn.onclick=()=>{audioPlayer.currentTime=0;audioPlayer.play();};makeBtn.onclick=async()=>{if(!songURL){alert("သီချင်း အရင် ရွေးပေးဦး 🙏");return;}if(!imgObj){alert("ပုံ အရင် ရွေးပေးဦး 🙏");return;}status.textContent="Video လုပ်နေတယ်... သီချင်းဆုံးတဲ့ထိ စောင့်ပေး ⏳";makeBtn.disabled=true;makeBtn.textContent="⏳ လုပ်နေတယ်...";function drawFrame(){const cw=720,ch=1280;const scale=Math.max(cw/imgObj.width,ch/imgObj.height);const w=imgObj.width*scale,h=imgObj.height*scale;ctx.drawImage(imgObj,(cw-w)/2,(ch-h)/2,w,h);ctx.fillStyle="rgba(0,0,0,0.65)";ctx.fillRect(0,1080,720,200);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 38px Arial";let t=document.getElementById('titleInput').value||"AUNG MIN THU";if(t.length>28)t=t.slice(0,28)+"...";ctx.fillText(t,360,1145);ctx.font="bold 30px Arial";ctx.fillStyle="#ff4081";ctx.fillText("AMT MUSIC COVER AI",360,1210);}drawFrame();const interval=setInterval(drawFrame,100);const stream=canvas.captureStream(30);const audioCtx=new AudioContext();const src=audioCtx.createMediaElementSource(audioPlayer);const dest=audioCtx.createMediaStreamDestination();src.connect(dest);src.connect(audioCtx.destination);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus'});let chunks=[];recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};recorder.onstop=()=>{clearInterval(interval);recordedBlob=new Blob(chunks,{type:'video/webm'});outVideo.src=URL.createObjectURL(recordedBlob);outVideo.style.display='block';document.getElementById('noVideo').style.display='none';document.getElementById('videoStatus').textContent="✅ ရပြီ! အောက်မှာ ပြန်နားထောင်လို့ရပြီ";downloadBtn.disabled=false;status.textContent="ရပြီ ✅ Download လုပ်လို့ရပြီ";makeBtn.disabled=false;makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";outVideo.scrollIntoView({behavior:'smooth'});};audioPlayer.currentTime=0;await audioPlayer.play();recorder.start();audioPlayer.onended=()=>{recorder.stop();audioCtx.close();};};downloadBtn.onclick=()=>{if(!recordedBlob){alert("Video အရင် ဖန်တီးပေးဦး 🙏");return;}const a=document.createElement('a');a.href=URL.createObjectURL(recordedBlob);a.download=(document.getElementById('titleInput').value||'AMT')+'_9x16.webm';a.click();status.textContent="Download ပြီးပြီ ✅ 9:16";};</script>
-<!-- ============ ✂️ FIXED - နံပါတ် ရိုက်ပြီး ဖြတ် - ဆွဲစရာ မလို! ============ -->
-<div class="card" style="border:2px solid #FFD700;background:#111126">
-<h3>✂️ သီချင်း ဖြတ်မယ် - လိုသလောက်!</h3>
-<p style="font-size:13px;color:#FFD700;text-align:left;margin:0">⭐ <b>ဆွဲလို့ မရရင် - နံပါတ် ရိုက်ပြီး ဖြတ်ပါ! အသေချာဆုံး!</b></p>
-<div style="background:#23233d;padding:12px;border-radius:14px;margin:10px 0;text-align:left">
-<p style="margin:0;font-size:13px">🎵 သီချင်း အရှည်: <b id="capTotal" style="color:#00e5ff">သီချင်း မရွေးရသေးဘူး</b></p>
-<p style="margin:4px 0 0;font-size:13px">🎧 အခု ရောက်နေတာ: <b id="capNow" style="color:#fff">0:00</b></p>
+<!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMT - AUNG MIN THU</title><style>*{box-sizing:border-box}body{margin:0;background:#0b0b18;color:#fff;font-family:Arial;padding:14px}.card{background:#1a1a2e;padding:16px;border-radius:20px;max-width:520px;margin:12px auto}h1{text-align:center;font-size:28px;line-height:1.2}h1 span{color:#ff4081}h3{margin:14px 0 8px;text-align:left}.up{display:flex;gap:12px;align-items:center;background:#23233d;border:2px solid #ff4081;border-radius:14px;padding:12px;cursor:pointer;text-align:left}.up.img{border-color:#00e5ff}.ic{width:52px;height:52px;min-width:52px;border-radius:50%;background:#ff4081;display:flex;align-items:center;justify-content:center;font-size:26px}.img .ic{background:#00b8d4}.fn{font-size:12px;color:#ffe082;word-break:break-all}input[type=file]{display:none}input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#23233d;color:#fff;text-align:center}button{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:none;font-size:16px;font-weight:800;cursor:pointer}#makeBtn{background:linear-gradient(90deg,#ff4081,#ff9100);color:#fff}#dlBtn{background:#00c853;color:#fff}#dlBtn:disabled{background:#555;color:#bbb}#listenBtn{background:#00b0ff;color:#fff;display:none}#preview{width:100%;border-radius:14px;display:none;margin:10px 0;border:3px solid #00e5ff}#audioPlayer{width:100%;display:none}video{width:100%;border-radius:14px;display:none;background:#000}#status{color:#ffeb3b;text-align:center}.ph{background:#23233d;border:2px dashed #555;border-radius:14px;padding:18px;color:#aaa;font-size:13px;text-align:center}.ft{text-align:center;color:#ff4081;font-weight:800;margin-top:14px}.ft small{display:block;color:#888;font-weight:400}canvas{display:none}#waveCv{display:block;width:100%;height:90px;background:#0b0b18;border-radius:12px}.fb{flex:1;background:#2d2d4a;color:#fff;font-size:13px;padding:10px;border:1px solid #555}.fx-opt{flex:1;padding:12px;border-radius:14px;border:2px solid #444;background:#2d2d4a;color:#fff;font-size:13px;cursor:pointer;text-align:center}.fx-opt.active{border-color:#ff4081;background:#3a1a3a}</style></head><body><h1>🎵 <span>AUNG MIN THU</span> 🎵<br>Music Cover AI</h1><p style="text-align:center">⚡ သီချင်း + ပုံ + လှုပ်နေတဲ့ အဖက်လေးတွေ = 9:16 Video ✨</p><div class="card"><h3>၁. သီချင်းရွေး</h3><label class="up" for="songInput"><div class="ic">🎵</div><div><b>သီချင်းထည့်ရန် 👆</b><br><span style="font-size:12px;color:#bbb">MP3 / WAV</span><div class="fn" id="songName">သီချင်း မရွေးရသေးဘူး</div></div></label><input type="file" id="songInput" accept="audio/*"><audio id="audioPlayer" controls></audio><button id="listenBtn">▶️ သီချင်းပြန်နားထောင်မယ်</button><h3>✂️ ၁-၁. သီချင်း ဖြတ်မယ် - CapCut လို</h3><div style="border:2px solid #FFD700;border-radius:14px;padding:12px"><p style="font-size:13px;margin:0">🎵 အရှည်: <b id="capTotal" style="color:#00e5ff">-</b> | 🎧 အခု: <b id="capNow">0:00</b> | ✂️ ယူမယ်: <b id="capDur" style="color:#FFD700">အကုန်</b></p><button type="button" id="capPlayBtn" onclick="capPlay()" style="background:linear-gradient(90deg,#ff4081,#ff9100)">▶️ သီချင်း ဖွင့်မယ်</button><div id="capTrack" style="position:relative;height:100px;background:#0b0b18;border-radius:12px;overflow:hidden;touch-action:none;border:1px solid #333;margin-top:8px"><canvas id="waveCv"></canvas><div id="capSel" style="position:absolute;top:0;bottom:0;left:0%;right:0%;background:rgba(255,64,129,0.22);border-left:5px solid #FFD700;border-right:5px solid #ff4081;pointer-events:none"></div><div id="capHead" style="position:absolute;top:0;bottom:0;left:0%;width:3px;background:#fff;z-index:6;pointer-events:none"></div><div id="capSH" style="position:absolute;top:0;bottom:0;left:0%;width:52px;background:#FFD700;border-radius:12px 0 0 12px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none"><span>◀️</span><span id="capSTip" style="font-size:11px;color:#000;font-weight:800">0:00</span></div><div id="capEH" style="position:absolute;top:0;bottom:0;left:100%;width:52px;margin-left:-52px;background:#ff4081;border-radius:0 12px 12px 0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none"><span>▶️</span><span id="capETip" style="font-size:11px;color:#fff;font-weight:800">END</span></div></div><p style="font-size:12px;color:#aaa">💡 🟡 / 🔴 ကို ဆွဲလိုက်တဲ့နေရာက သီချင်း တန်း ဖွင့်မယ်!</p><div style="display:flex;gap:6px"><button type="button" class="fb" onclick="capFine('s',-1)">စမယ် -1s</button><button type="button" class="fb" onclick="capFine('s',1)">စမယ် +1s</button><button type="button" class="fb" onclick="capFine('e',-1)">ဆုံးမယ် -1s</button><button type="button" class="fb" onclick="capFine('e',1)">ဆုံးမယ် +1s</button></div><div style="display:flex;gap:8px;text-align:center;margin-top:8px"><div style="flex:1;background:#23233d;padding:10px;border-radius:12px"><small>▶️ စမယ်</small><br><b id="capS" style="color:#FFD700">0:00</b></div><div style="flex:1;background:#23233d;padding:10px;border-radius:12px"><small>⏱️ ကြာမယ်</small><br><b id="capD" style="color:#00e5ff">အကုန်</b></div><div style="flex:1;background:#23233d;padding:10px;border-radius:12px"><small>⏹️ ဆုံးမယ်</small><br><b id="capE" style="color:#ff4081">အဆုံး</b></div></div><div style="display:flex;gap:8px"><button type="button" onclick="capPrev()" style="flex:1;background:#00b0ff">⏮️ ဖြတ်ထားတာ နားထောင်မယ်</button><button type="button" id="capDoneBtn" onclick="capDone()" style="flex:1;background:linear-gradient(90deg,#00c853,#00e676)">✅ DONE - ဖြတ်မယ်!</button></div><button type="button" onclick="capReset()" style="background:#2d2d4a;border:1px solid #555">🔄 မူရင်း ပြန်ယူမယ်</button><p id="capDoneTxt" style="font-size:13px;color:#a5ff8a;display:none">✅ ဖြတ်ပြီးပြီ! ပုံ ရွေးပြီး Video လုပ်လို့ ရပြီ!</p></div>
+<h3>✨ ၁-၂. လှုပ်နေတဲ့ အဖက်လေးတွေ ရွေး!</h3>
+<div style="border:2px solid #00e5ff;border-radius:14px;padding:12px">
+<p style="font-size:13px;margin:0 0 8px;color:#00e5ff">👆 Video ထဲမှာ ဘယ်လို အဖက်လေး လှုပ်ချင်လဲ?</p>
+<div style="display:flex;gap:6px"><div class="fx-opt active" onclick="selectFX(this,'fire')" >🔥<br><b>မီးပွား</b><br><small>Video ထဲကအတိုင်း</small></div><div class="fx-opt" onclick="selectFX(this,'snow')">❄️<br><b>နှင်း</b><br><small>အေးအေး</small></div><div class="fx-opt" onclick="selectFX(this,'heart')">💖<br><b>အသည်းလေး</b><br><small>အချစ်</small></div><div class="fx-opt" onclick="selectFX(this,'none')">🚫<br><b>မထည့်ဘူး</b><br><small>ရိုးရိုး</small></div></div>
+<p style="font-size:13px;margin:10px 0 4px">🎵 သီချင်းနဲ့ လှုပ်တဲ့ အသံလှိုင်း (Visualizer):</p>
+<div style="display:flex;gap:6px"><div class="fx-opt active" id="vizOn" onclick="selectViz(true)">✅ <b>ထည့်မယ်</b><br><small>Video ထဲကအတိုင်း</small></div><div class="fx-opt" id="vizOff" onclick="selectViz(false)">🚫 <b>မထည့်ဘူး</b></div></div>
+<p style="font-size:12px;color:#aaa;margin:8px 0 0">💡 မီးပွား� + Visualizer = Video ထဲကအတိုင်း အတိအကျ!</p>
 </div>
-<div style="display:flex;gap:8px">
-<div style="flex:1"><label style="font-size:13px">▶️ စမယ် (စက္ကန့်)</label><input type="number" id="capStartNum" value="0" min="0"><p style="font-size:12px;color:#aaa;margin:0">ဥပမာ - 60 = 1:00</p></div>
-<div style="flex:1"><label style="font-size:13px">⏹️ ဆုံးမယ် (စက္ကန့်)</label><input type="number" id="capEndNum" value="0" min="0"><p style="font-size:12px;color:#aaa;margin:0">0 = အဆုံး / 90 = 1:30</p></div>
-</div>
-<p style="font-size:14px;background:#0b0b18;padding:10px;border-radius:12px">✂️ ဖြတ်ယူမယ့် အပိုင်း: <b id="capDur" style="color:#FFD700">အကုန်</b></p>
-<div style="display:flex;gap:6px">
-<button type="button" onclick="capQuick(0,30)" style="flex:1;background:#2d2d4a;font-size:13px;padding:10px">0-30s</button>
-<button type="button" onclick="capQuick(30,60)" style="flex:1;background:#2d2d4a;font-size:13px;padding:10px">30-60s</button>
-<button type="button" onclick="capQuick(60,90)" style="flex:1;background:#2d2d4a;font-size:13px;padding:10px">1:00-1:30</button>
-<button type="button" onclick="capQuick(0,0)" style="flex:1;background:#2d2d4a;font-size:13px;padding:10px">အကုန်</button>
-</div>
-<button type="button" id="capPlayBtn" onclick="capTogglePlay()" style="background:linear-gradient(90deg,#ff4081,#ff9100);margin-top:6px">▶️ သီချင်း ဖွင့်ပြီး နားထောင်မယ်</button>
-<div id="capTrack" style="position:relative;height:90px;background:#0b0b18;border-radius:14px;overflow:hidden;touch-action:none;border:1px solid #333;margin-top:10px">
-<canvas id="waveCanvas"></canvas>
-<div id="capSelected" style="position:absolute;top:0;bottom:0;left:0%;right:0%;background:rgba(255,64,129,0.20);border-left:5px solid #FFD700;border-right:5px solid #ff4081;pointer-events:none"></div>
-<div id="capHead" style="position:absolute;top:0;bottom:0;left:0%;width:3px;background:#fff;box-shadow:0 0 10px #fff;z-index:6;pointer-events:none"></div>
-<div id="capStartH" style="position:absolute;top:0;bottom:0;left:0%;width:44px;background:#FFD700;border-radius:12px 0 0 12px;cursor:grab;z-index:7;display:flex;align-items:center;justify-content:center;font-size:22px;touch-action:none">◀️</div>
-<div id="capEndH" style="position:absolute;top:0;bottom:0;left:100%;width:44px;margin-left:-44px;background:#ff4081;border-radius:0 12px 12px 0;cursor:grab;z-index:7;display:flex;align-items:center;justify-content:center;font-size:22px;touch-action:none">▶️</div>
-</div>
-<p style="font-size:12px;color:#aaa;text-align:left">💡 ဆွဲချင်ရင် 🟡 / 🔴 ကို ဖိပြီး ဆွဲပါ! မရရင် အပေါ်က နံပါတ် ရိုက်ပါ!</p>
-<div style="display:flex;gap:8px">
-<button type="button" onclick="capPreview()" style="flex:1;background:#00b0ff">⏮️ ဖြတ်ထားတာ နားထောင်မယ်</button>
-<button type="button" id="capDoneBtn" onclick="capDone()" style="flex:1;background:linear-gradient(90deg,#00c853,#00e676)">✅ DONE - တကယ် ဖြတ်မယ်!</button>
-</div>
-<button type="button" onclick="capReset()" style="background:#2d2d4a;border:1px solid #555">🔄 မူရင်း သီချင်း ပြန်ယူမယ်</button>
-<p id="capDoneText" style="font-size:13px;color:#a5ff8a;display:none">✅ တကယ် ဖြတ်ပြီးပြီ! သီချင်းက ဖြတ်ထားတဲ့ အပိုင်းလေးပဲ ကျန်တော့တယ်!</p>
-</div>
-<script>
-(function(){
-let dur=0,sSec=0,eSec=0,waveData=[],origFile=null,origURL="",isTrimmed=false;
+<h3>၂. ပုံရွေး</h3><label class="up img" for="imgInput"><div class="ic">🖼️</div><div><b>ပုံထည့်ရန် 👆</b><br><span style="font-size:12px;color:#bbb">Cover Photo</span><div class="fn" id="imgName">ပုံ မရွေးရသေးဘူး</div></div></label><input type="file" id="imgInput" accept="image/*"><img id="preview"><h3>၃. သီချင်းနာမည်</h3><input type="text" id="titleInput" value="AUNG MIN THU - Music Cover"><button id="makeBtn">🎬 9:16 Video ဖန်တီးမယ်</button><button id="dlBtn" disabled>⬇️ 9:16 Video Download လုပ်မယ်</button><p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး</p></div><div class="card"><h3>၄. ✅ ဖန်တီးထားတာ</h3><div id="noVideo" class="ph">Video မဖန်တီးရသေးဘူး</div><video id="outVideo" controls playsinline></video><canvas id="canvas" width="720" height="1280"></canvas><p id="videoStatus" style="color:#a5ff8a"></p></div><p class="ft">AMT MUSIC COVER AI<small>Made by Aung Min Thu ❤️</small></p><script>
+let songURL="",imgObj=null,recordedBlob=null,origFile=null,origURL="",dur=0,sSec=0,eSec=0,waveData=[],isTrimmed=false,fxType='fire',vizOn=true,particles=[],analyser=null,analyserData=null;
+const songInput=document.getElementById('songInput'),imgInput=document.getElementById('imgInput'),preview=document.getElementById('preview'),audioPlayer=document.getElementById('audioPlayer'),makeBtn=document.getElementById('makeBtn'),downloadBtn=document.getElementById('dlBtn'),listenBtn=document.getElementById('listenBtn'),status=document.getElementById('status'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),outVideo=document.getElementById('outVideo');
 function fmt(v){let m=Math.floor(v/60),ss=Math.floor(v%60);return m+":"+String(ss).padStart(2,'0');}
-function syncFromNums(){
-let s=parseInt(document.getElementById('capStartNum').value)||0;
-let e=parseInt(document.getElementById('capEndNum').value)||0;
-if(e>0&&e<=s){e=s+10; document.getElementById('capEndNum').value=e;}
-sSec=s; eSec=e; upd();
-}
-function syncToNums(){
-document.getElementById('capStartNum').value=Math.round(sSec);
-document.getElementById('capEndNum').value=eSec===0||eSec>=dur?0:Math.round(eSec);
-}
-function upd(){
-let ap=document.getElementById('audioPlayer');
-if(ap&&ap.duration&&isFinite(ap.duration))dur=ap.duration;
-let endShow=eSec===0?dur:eSec;
-document.getElementById('capTotal').innerText=dur?fmt(dur)+' '+(isTrimmed?'(✂️ ဖြတ်ပြီးသား)':''):'သီချင်း မရွေးရသေးဘူး';
-document.getElementById('capDur').innerText=(sSec===0&&(eSec===0||eSec>=dur))?'အကုန်':fmt(sSec)+' - '+fmt(endShow)+' ('+Math.round(endShow-sSec)+' စက္ကန့်)';
-let sPct=dur?sSec/dur*100:0, ePct=dur?(eSec===0?100:eSec/dur*100):100;
-let sel=document.getElementById('capSelected'); sel.style.left=sPct+'%'; sel.style.right=(100-ePct)+'%';
-document.getElementById('capStartH').style.left='calc('+sPct+'% - 0px)';
-document.getElementById('capEndH').style.left='calc('+ePct+'% - 44px)';
-if(ap&&dur){document.getElementById('capNow').innerText=fmt(ap.currentTime); document.getElementById('capHead').style.left=(ap.currentTime/dur*100)+'%';}
-drawWave();
-}
-function drawWave(){
-let cv=document.getElementById('waveCanvas'); if(!cv)return;
-let w=cv.parentElement.clientWidth; cv.width=w; cv.height=90;
-let c=cv.getContext('2d'); c.clearRect(0,0,w,90);
-let sPct=dur?sSec/dur*100:0, ePct=dur?(eSec===0?100:eSec/dur*100):100;
-for(let i=0;i<100;i++){
-let h=waveData.length?waveData[i]*70+8:12;
-let x=i/100*w; let isSel=i>=sPct&&i<=ePct;
-c.fillStyle=isSel?'#ff4081':'#3a3a55';
-c.fillRect(x+1,45-h/2,Math.max(2,w/100-2),h);
+function selectFX(el,t){document.querySelectorAll('.fx-opt').forEach(x=>{if(x.parentElement===el.parentElement)x.classList.remove('active');});el.classList.add('active');fxType=t;}
+function selectViz(on){vizOn=on;document.getElementById('vizOn').classList.toggle('active',on);document.getElementById('vizOff').classList.toggle('active',!on);}
+function checkReady(){if(songURL&&imgObj)status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ";}
+songInput.onchange=e=>{let f=e.target.files[0];if(!f)return;origFile=f;origURL=URL.createObjectURL(f);isTrimmed=false;sSec=0;eSec=0;document.getElementById('songName').textContent="✅ "+f.name;songURL=origURL;audioPlayer.src=songURL;audioPlayer.style.display='block';listenBtn.style.display='block';loadWave(f);checkReady();setTimeout(upd,500);};
+imgInput.onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('imgName').textContent="✅ "+f.name;let url=URL.createObjectURL(f);preview.src=url;preview.style.display='block';imgObj=new Image();imgObj.onload=()=>checkReady();imgObj.src=url;};
+listenBtn.onclick=()=>{audioPlayer.currentTime=0;audioPlayer.play();};
+function upd(){if(audioPlayer.duration&&isFinite(audioPlayer.duration))dur=audioPlayer.duration;let end=eSec===0?dur:eSec;document.getElementById('capTotal').textContent=dur?fmt(dur)+(isTrimmed?' (✂️ ဖြတ်ပြီးသား)':''):'-';document.getElementById('capS').textContent=fmt(sSec);document.getElementById('capE').textContent=eSec===0?'အဆုံး':fmt(eSec);document.getElementById('capD').textContent=(sSec===0&&(eSec===0||eSec>=dur))?'အကုန်':fmt(end-sSec);document.getElementById('capDur').textContent=(sSec===0&&(eSec===0||eSec>=dur))?'အကုန်':fmt(end-sSec);document.getElementById('capSTip').textContent=fmt(sSec);document.getElementById('capETip').textContent=eSec===0?'END':fmt(eSec);let sp=dur?sSec/dur*100:0,ep=dur?(eSec===0?100:eSec/dur*100):100;let sel=document.getElementById('capSel');sel.style.left=sp+'%';sel.style.right=(100-ep)+'%';document.getElementById('capSH').style.left='calc('+sp+'% - 0px)';document.getElementById('capEH').style.left='calc('+ep+'% - 52px)';if(dur){document.getElementById('capNow').textContent=fmt(audioPlayer.currentTime);document.getElementById('capHead').style.left=(audioPlayer.currentTime/dur*100)+'%';}drawWave();}
+function drawWave(){let cv=document.getElementById('waveCv');if(!cv)return;let w=cv.parentElement.clientWidth;if(!w)return;cv.width=w;cv.height=100;let c=cv.getContext('2d');c.clearRect(0,0,w,100);let sp=dur?sSec/dur*100:0,ep=dur?(eSec===0?100:eSec/dur*100):100;for(let i=0;i<100;i++){let h=waveData.length?waveData[i]*80+8:12;let x=i/100*w;let sel=i>=sp&&i<=ep;c.fillStyle=sel?'#ff4081':'#3a3a55';c.fillRect(x+1,50-h/2,Math.max(2,w/100-2),h);}}
+async function loadWave(file){try{let ac=new (window.AudioContext||window.webkitAudioContext)();let buf=await file.arrayBuffer();let ab=await ac.decodeAudioData(buf.slice(0));let ch=ab.getChannelData(0);let step=Math.floor(ch.length/100);waveData=[];for(let i=0;i<100;i++){let mx=0;for(let j=0;j<step;j++){let v=Math.abs(ch[i*step+j]||0);if(v>mx)mx=v;}waveData.push(mx);}ac.close();drawWave();}catch(e){waveData=[];drawWave();}}
+function playFrom(sec){if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}audioPlayer.currentTime=Math.max(0,Math.min(dur-0.1,sec));if(audioPlayer.paused){audioPlayer.play().catch(()=>{});document.getElementById('capPlayBtn').textContent='⏸️ ရပ်မယ်';}}
+function drag(el,isStart){el.addEventListener('touchstart',function(ev){ev.preventDefault();},{passive:false});el.addEventListener('pointerdown',function(ev){if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}ev.preventDefault();try{el.setPointerCapture(ev.pointerId);}catch(e){}let tr=document.getElementById('capTrack');function mv(e){let r=tr.getBoundingClientRect();let p=(e.clientX-r.left)/r.width*100;p=Math.max(0,Math.min(100,p));if(!dur)return;if(isStart)sSec=Math.min(dur*p/100,(eSec===0?dur:eSec)-0.5);else{eSec=Math.max(dur*p/100,sSec+0.5);if(eSec>=dur-0.5)eSec=0;}document.getElementById('capDoneTxt').style.display='none';upd();playFrom(isStart?sSec:(eSec===0?dur-2:eSec-2));}function up(){el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);}el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});}
+drag(document.getElementById('capSH'),true);drag(document.getElementById('capEH'),false);
+document.getElementById('capTrack').addEventListener('click',function(e){if(e.target.closest('#capSH')||e.target.closest('#capEH'))return;if(!dur)return;let r=this.getBoundingClientRect();let p=(e.clientX-r.left)/r.width*100;playFrom(dur*p/100);});
+function capPlay(){if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}if(audioPlayer.paused){audioPlayer.play();document.getElementById('capPlayBtn').textContent='⏸️ ရပ်မယ်';}else{audioPlayer.pause();document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';}}
+function capFine(w,d){if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}if(w==='s'){sSec=Math.max(0,Math.min(sSec+d,(eSec===0?dur:eSec)-0.5));playFrom(sSec);}else{let cur=eSec===0?dur:eSec;let ne=cur+d;if(ne>=dur-0.5)eSec=0;else eSec=Math.max(sSec+0.5,ne);playFrom(eSec===0?dur-2:eSec-2);}document.getElementById('capDoneTxt').style.display='none';upd();}
+function capPrev(){if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}audioPlayer.currentTime=sSec;audioPlayer.play();let end=eSec===0?dur:eSec;let c=setInterval(()=>{if(audioPlayer.currentTime>=end){audioPlayer.pause();clearInterval(c);}},200);}
+async function capDone(){let end=eSec===0?dur:eSec;if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}if(sSec===0&&end>=dur){alert('ဖြတ်စရာ မရှိဘူး - 🟡 / 🔴 ကို အရင် ဆွဲပါ!');return;}let btn=document.getElementById('capDoneBtn');btn.textContent='⏳ ဖြတ်နေတယ်...';btn.disabled=true;try{let ac=new (window.AudioContext||window.webkitAudioContext)();let buf=await origFile.arrayBuffer();let ab=await ac.decodeAudioData(buf.slice(0));let sr=ab.sampleRate,st=Math.floor(sSec*sr),en=Math.floor(end*sr),len=en-st;let off=ac.createBuffer(ab.numberOfChannels,len,sr);for(let c=0;c<ab.numberOfChannels;c++){let d=ab.getChannelData(c);let o=off.getChannelData(c);for(let i=0;i<len;i++)o[i]=d[st+i];}let wav=encWAV(off);let blob=new Blob([wav],{type:'audio/wav'});let nu=URL.createObjectURL(blob);audioPlayer.pause();audioPlayer.src=nu;audioPlayer.load();isTrimmed=true;sSec=0;eSec=0;document.getElementById('songName').textContent='✅ ✂️ ဖြတ်ပြီးသား - '+fmt(len/sr)+' | '+origFile.name;document.getElementById('capDoneTxt').style.display='block';btn.textContent='✅ ဖြတ်ပြီးပြီ!';btn.disabled=false;alert('✅ ဖြတ်ပြီးပြီ! သီချင်းက '+fmt(len/sr)+' ပဲ ကျန်တယ်!');setTimeout(upd,500);}catch(e){console.log(e);alert('❌ ဖြတ်မရဘူး!');btn.textContent='✅ DONE - ဖြတ်မယ်!';btn.disabled=false;}}
+function encWAV(b){let n=b.numberOfChannels,sr=b.sampleRate,ab=new ArrayBuffer(b.length*n*2+44),v=new DataView(ab);function ws(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}ws(0,'RIFF');v.setUint32(4,36+b.length*n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,n,true);v.setUint32(24,sr,true);v.setUint32(28,sr*n*2,true);v.setUint16(32,n*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,b.length*n*2,true);let off=44;for(let i=0;i<b.length;i++){for(let c=0;c<n;c++){let s=Math.max(-1,Math.min(1,b.getChannelData(c)[i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;}}return ab;}
+function capReset(){if(!origFile)return;audioPlayer.pause();audioPlayer.src=origURL;audioPlayer.load();isTrimmed=false;sSec=0;eSec=0;document.getElementById('songName').textContent='✅ '+origFile.name;document.getElementById('capDoneTxt').style.display='none';upd();}
+audioPlayer.addEventListener('loadedmetadata',upd);audioPlayer.addEventListener('timeupdate',upd);audioPlayer.addEventListener('pause',()=>{document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';});audioPlayer.addEventListener('ended',()=>{document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';});
+// ⭐ လှုပ်နေတဲ့ အဖက်လေးတွေ + Visualizer
+function initParticles(){
+particles=[];
+for(let i=0;i<90;i++){
+particles.push({x:Math.random()*720,y:Math.random()*1280,r:Math.random()*3+1,speed:Math.random()*1.2+0.3,dx:(Math.random()-0.5)*0.6,alpha:Math.random()*0.8+0.2,phase:Math.random()*Math.PI*2});
 }
 }
-async function loadWave(file){
-try{let actx=new (window.AudioContext||window.webkitAudioContext)(); let buf=await file.arrayBuffer(); let ab=await actx.decodeAudioData(buf.slice(0)); let ch=ab.getChannelData(0); let step=Math.floor(ch.length/100); waveData=[]; for(let i=0;i<100;i++){let mx=0; for(let j=0;j<step;j++){let v=Math.abs(ch[i*step+j]||0); if(v>mx)mx=v;} waveData.push(mx);} actx.close(); drawWave();}catch(e){waveData=[]; drawWave();}
+function drawParticles(){
+if(fxType==='none')return;
+for(let p of particles){
+p.y-=p.speed; p.x+=p.dx+Math.sin(p.phase)*0.3; p.phase+=0.02;
+if(p.y<-10){p.y=1290; p.x=Math.random()*720;}
+let a=p.alpha*(0.6+0.4*Math.sin(p.phase));
+if(fxType==='fire'){ctx.fillStyle='rgba(255,'+Math.floor(120+Math.random()*100)+',40,'+a+')';}
+else if(fxType==='snow'){ctx.fillStyle='rgba(255,255,255,'+a+')';}
+else if(fxType==='heart'){ctx.fillStyle='rgba(255,64,129,'+a+')';}
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+if(fxType==='heart'){ctx.font=(p.r*4)+'px Arial';ctx.fillText('❤️',p.x-p.r*2,p.y+p.r*2);}
 }
-window.capQuick=function(s,e){document.getElementById('capStartNum').value=s; document.getElementById('capEndNum').value=e; syncFromNums();};
-document.getElementById('capStartNum').addEventListener('input',syncFromNums);
-document.getElementById('capEndNum').addEventListener('input',syncFromNums);
-function drag(el,isStart){
-el.addEventListener('touchstart',function(ev){ev.preventDefault();},{passive:false});
-el.addEventListener('pointerdown',function(ev){ev.preventDefault(); try{el.setPointerCapture(ev.pointerId);}catch(e){}
-let tr=document.getElementById('capTrack');
-function mv(e){let r=tr.getBoundingClientRect(); let p=(e.clientX-r.left)/r.width*100; p=Math.max(0,Math.min(100,p));
-if(dur){if(isStart)sSec=Math.min(dur*p/100,(eSec===0?dur:eSec)-1); else eSec=Math.max(dur*p/100,sSec+1); syncToNums();}
-document.getElementById('capDoneText').style.display='none'; upd();}
-function up(){el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up);}
-el.addEventListener('pointermove',mv); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
-});
 }
-drag(document.getElementById('capStartH'),true); drag(document.getElementById('capEndH'),false);
-document.getElementById('capTrack').addEventListener('click',function(e){if(e.target.id==='capStartH'||e.target.id==='capEndH')return; let ap=document.getElementById('audioPlayer'); if(!ap||!dur)return; let r=this.getBoundingClientRect(); let p=(e.clientX-r.left)/r.width*100; ap.currentTime=dur*p/100;});
-window.capTogglePlay=function(){let ap=document.getElementById('audioPlayer'); if(!ap||!ap.src){alert('သီချင်း အရင် ရွေးပါ!');return;} if(ap.paused){ap.play(); document.getElementById('capPlayBtn').innerText='⏸️ ရပ်မယ်';} else{ap.pause(); document.getElementById('capPlayBtn').innerText='▶️ သီချင်း ဖွင့်ပြီး နားထောင်မယ်';}};
-window.capPreview=function(){let ap=document.getElementById('audioPlayer'); if(!ap||!ap.src){alert('သီချင်း အရင် ရွေးပါ!');return;} syncFromNums(); ap.currentTime=sSec; ap.play(); document.getElementById('capPlayBtn').innerText='⏸️ ရပ်မယ်'; let end=eSec===0?dur:eSec; let c=setInterval(()=>{if(ap.currentTime>=end){ap.pause(); clearInterval(c);}},200);};
-window.capDone=async function(){
-syncFromNums();
-let end=eSec===0?dur:eSec;
-if(sSec===0&&end>=dur){alert('ဖြတ်စရာ မရှိဘူး - အကုန် ယူထားတယ်!');return;}
-if(!origFile){alert('သီချင်း အရင် ရွေးပါ!');return;}
-let btn=document.getElementById('capDoneBtn'); btn.innerText='⏳ တကယ် ဖြတ်နေတယ်...'; btn.disabled=true;
-try{
-let actx=new (window.AudioContext||window.webkitAudioContext)();
-let buf=await origFile.arrayBuffer(); let ab=await actx.decodeAudioData(buf.slice(0));
-let sr=ab.sampleRate, start=Math.floor(sSec*sr), e=Math.floor(end*sr), len=e-start; if(len<=0)throw new Error('len');
-let off=actx.createBuffer(ab.numberOfChannels,len,sr);
-for(let c=0;c<ab.numberOfChannels;c++){let d=ab.getChannelData(c); let o=off.getChannelData(c); for(let i=0;i<len;i++)o[i]=d[start+i];}
-let wav=encodeWAV(off); let blob=new Blob([wav],{type:'audio/wav'}); let newURL=URL.createObjectURL(blob);
-let ap=document.getElementById('audioPlayer'); ap.pause(); ap.src=newURL; ap.load();
-isTrimmed=true; sSec=0; eSec=0; syncToNums();
-document.getElementById('songName').innerText='✅ ✂️ ဖြတ်ပြီးသား - '+fmt(len/sr)+' | '+origFile.name;
-document.getElementById('capDoneText').style.display='block';
-btn.innerText='✅ ဖြတ်ပြီးပြီ!'; btn.disabled=false;
-alert('✅ တကယ် ဖြတ်ပြီးပြီ! သီချင်းက '+fmt(len/sr)+' ပဲ ကျန်တော့တယ်! အခု Video လုပ်လို့ ရပြီ!');
-setTimeout(upd,500);
-}catch(e){console.log(e); alert('❌ ဖြတ်မရဘူး! သီချင်းကို ပြန်ရွေးပြီး ထပ်လုပ်ကြည့်ပါ!'); btn.innerText='✅ DONE - တကယ် ဖြတ်မယ်!'; btn.disabled=false;}
+function drawVisualizer(){
+if(!vizOn||!analyser||!analyserData)return;
+analyser.getByteFrequencyData(analyserData);
+let bars=32, bw=720/bars, cx=360;
+ctx.fillStyle='rgba(0,0,0,0.25)'; ctx.fillRect(0,590,720,120);
+for(let i=0;i<bars;i++){
+let v=analyserData[i*2]/255; let h=v*90+4;
+let x=cx + (i-bars/2)*bw;
+let grad=ctx.createLinearGradient(0,710,0,710-h);
+grad.addColorStop(0,'#ff4081'); grad.addColorStop(1,'#FFD700');
+ctx.fillStyle=grad;
+ctx.fillRect(x+2,710-h,bw-4,h);
+// အလယ်က မျဉ်းလေး - Video ထဲကအတိုင်း
+ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.fillRect(60,648,600,3);
+}
+}
+makeBtn.onclick=async()=>{
+if(!songURL){alert("သီချင်း အရင် ရွေးပေးဦး 🙏");return;}
+if(!imgObj){alert("ပုံ အရင် ရွေးပေးဦး 🙏");return;}
+status.textContent="Video လုပ်နေတယ်... ✨ အဖက်လေးတွေ ထည့်နေတယ် ⏳";makeBtn.disabled=true;makeBtn.textContent="⏳ လုပ်နေတယ်...";
+initParticles();
+function drawFrame(){
+let cw=720,ch=1280;let sc=Math.max(cw/imgObj.width,ch/imgObj.height);let w=imgObj.width*sc,h=imgObj.height*sc;
+ctx.drawImage(imgObj,(cw-w)/2,(ch-h)/2,w,h);
+// အပေါ်ကနေ နည်းနည်း မှောင်ပေးမယ် - အဖက်လေးတွေ ပိုလင်းအောင်
+let g=ctx.createLinearGradient(0,0,0,1280);g.addColorStop(0,'rgba(0,0,0,0.15)');g.addColorStop(1,'rgba(0,0,0,0.45)');ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+drawParticles();
+drawVisualizer();
+ctx.fillStyle="rgba(0,0,0,0.65)";ctx.fillRect(0,1080,720,200);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 38px Arial";let t=document.getElementById('titleInput').value||"AUNG MIN THU";if(t.length>28)t=t.slice(0,28)+"...";ctx.fillText(t,360,1145);ctx.font="bold 30px Arial";ctx.fillStyle="#ff4081";ctx.fillText("AMT MUSIC COVER AI",360,1210);
+}
+drawFrame();let iv=setInterval(drawFrame,33);
+let stream=canvas.captureStream(30);
+let ac=new AudioContext();let src=ac.createMediaElementSource(audioPlayer);analyser=ac.createAnalyser();analyser.fftSize=128;analyserData=new Uint8Array(analyser.frequencyBinCount);src.connect(analyser);analyser.connect(ac.destination);let dest=ac.createMediaStreamDestination();analyser.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+let rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus'});let chs=[];rec.ondataavailable=e=>{if(e.data.size>0)chs.push(e.data);};
+rec.onstop=()=>{clearInterval(iv);recordedBlob=new Blob(chs,{type:'video/webm'});outVideo.src=URL.createObjectURL(recordedBlob);outVideo.style.display='block';document.getElementById('noVideo').style.display='none';document.getElementById('videoStatus').textContent="✅ ရပြီ! ✨ အဖက်လေးတွေ ပါတယ်နော်!";downloadBtn.disabled=false;status.textContent="ရပြီ ✅ Download လုပ်လို့ရပြီ";makeBtn.disabled=false;makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";outVideo.scrollIntoView({behavior:'smooth'});};
+audioPlayer.currentTime=0;await audioPlayer.play();rec.start();audioPlayer.onended=()=>{rec.stop();ac.close();};
 };
-function encodeWAV(buffer){let numCh=buffer.numberOfChannels, sr=buffer.sampleRate; let ab=new ArrayBuffer(buffer.length*numCh*2+44), v=new DataView(ab); function ws(off,s){for(let i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i));} ws(0,'RIFF'); v.setUint32(4,36+buffer.length*numCh*2,true); ws(8,'WAVE'); ws(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,numCh,true); v.setUint32(24,sr,true); v.setUint32(28,sr*numCh*2,true); v.setUint16(32,numCh*2,true); v.setUint16(34,16,true); ws(36,'data'); v.setUint32(40,buffer.length*numCh*2,true); let off=44; for(let i=0;i<buffer.length;i++){for(let c=0;c<numCh;c++){let s=Math.max(-1,Math.min(1,buffer.getChannelData(c)[i])); v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true); off+=2;}} return ab;}
-window.capReset=function(){if(!origFile||!origURL){alert('မူရင်း သီချင်း မရှိဘူး - ပြန်ရွေးပါ!');return;} let ap=document.getElementById('audioPlayer'); ap.pause(); ap.src=origURL; ap.load(); isTrimmed=false; sSec=0; eSec=0; syncToNums(); document.getElementById('songName').innerText='✅ '+origFile.name; document.getElementById('capDoneText').style.display='none'; upd(); alert('🔄 မူရင်း သီချင်း ပြန်ရပြီ!');};
-let si=document.getElementById('songInput');
-if(si)si.addEventListener('change',function(){let f=this.files[0]; if(!f)return; origFile=f; origURL=URL.createObjectURL(f); isTrimmed=false; sSec=0; eSec=0; syncToNums(); loadWave(f); setTimeout(upd,500); setTimeout(upd,1500);});
-let ap=document.getElementById('audioPlayer');
-if(ap){ap.addEventListener('loadedmetadata',upd); ap.addEventListener('timeupdate',upd); ap.addEventListener('pause',function(){let b=document.getElementById('capPlayBtn'); if(b)b.innerText='▶️ သီချင်း ဖွင့်ပြီး နားထောင်မယ်';}); ap.addEventListener('ended',function(){let b=document.getElementById('capPlayBtn'); if(b)b.innerText='▶️ သီချင်း ဖွင့်ပြီး နားထောင်မယ်';});}
-setInterval(upd,500); upd(); drawWave();
-})();
-</script>
-</body></html>
+downloadBtn.onclick=()=>{if(!recordedBlob){alert("Video အရင် ဖန်တီးပေးဦး 🙏");return;}let a=document.createElement('a');a.href=URL.createObjectURL(recordedBlob);a.download=(document.getElementById('titleInput').value||'AMT')+'_9x16.webm';a.click();status.textContent="Download ပြီးပြီ ✅ 9:16";};
+setInterval(upd,500);upd();drawWave();initParticles();
+</script></body></html>
