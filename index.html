@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -35,6 +36,11 @@ canvas{display:none}
 .fb{flex:1;background:#2d2d4a;color:#fff;font-size:13px;padding:10px;border:1px solid #555}
 .fx-opt{flex:1;padding:12px;border-radius:14px;border:2px solid #444;background:#2d2d4a;color:#fff;font-size:13px;cursor:pointer;text-align:center}
 .fx-opt.active{border-color:#ff4081;background:#3a1a3a}
+.color-panel{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.color-box{flex:1;min-width:130px;background:#23233d;padding:10px;border-radius:12px;text-align:center}
+.color-box input{width:100%;height:42px;border:0;background:transparent;cursor:pointer}
+.spark-panel{display:block;background:#23233d;padding:12px;border-radius:12px;margin:8px 0}
+.spark-panel input{width:100%;accent-color:#ff4081}
 </style>
 </head>
 <body>
@@ -110,11 +116,13 @@ canvas{display:none}
 <div class="fx-opt" onclick="selectFX(this,'heart')">💖<br><b>အသည်းလေး</b><br><small>အချစ်</small></div>
 <div class="fx-opt" onclick="selectFX(this,'none')">🚫<br><b>မထည့်ဘူး</b><br><small>ရိုးရိုး</small></div>
 </div>
-<p style="font-size:13px;margin:10px 0 4px">🎵 သီချင်းနဲ့ လှုပ်တဲ့ အသံလှိုင်း (Visualizer):</p>
+
+<p style="font-size:13px;margin:12px 0 4px">🎵 သီချင်းနဲ့ လှုပ်တဲ့ အသံလှိုင်း (Visualizer):</p>
 <div style="display:flex;gap:6px">
 <div class="fx-opt active" id="vizOn" onclick="selectViz(true)">✅ <b>ထည့်မယ်</b><br><small>Video ထဲကအတိုင်း</small></div>
 <div class="fx-opt" id="vizOff" onclick="selectViz(false)">🚫 <b>မထည့်ဘူး</b></div>
 </div>
+
 <p style="font-size:12px;color:#aaa;margin:8px 0 0">💡 မီးပွား + Visualizer = Video ထဲကအတိုင်း အတိအကျ!</p>
 </div>
 
@@ -133,6 +141,26 @@ canvas{display:none}
 <h3>၃. သီချင်းနာမည်</h3>
 <input type="text" id="titleInput" value="AUNG MIN THU - Music Cover">
 
+<!-- ⭐ စာအရောင်နှင့် မီးအလင်းအရောင် ရွေးချယ်ရန် -->
+<h3>🎨 ၃-၁. စာတန်းအလှဆင်မယ်</h3>
+<div class="color-panel">
+<label class="color-box">
+<b>📝 စာအရောင်</b><br>
+<input type="color" id="titleColor" value="#ffffff">
+</label>
+<label class="color-box">
+<b>✨ မီးအလင်းအရောင်</b><br>
+<input type="color" id="glowColor" value="#ff4081">
+</label>
+</div>
+
+<!-- ⭐ မီးပွားအရေအတွက် -->
+<label class="spark-panel">
+🔥 မီးပွား အရေအတွက် - <b id="sparkCountLabel" style="color:#ff4081">180</b>
+<input type="range" id="sparkCount" min="50" max="500" step="10" value="180">
+<small style="color:#aaa">ဘယ်ဘက်ဆွဲရင် နည်းမယ်၊ ညာဘက်ဆွဲရင် များမယ်</small>
+</label>
+
 <button id="makeBtn">🎬 9:16 Video ဖန်တီးမယ်</button>
 <button id="dlBtn" disabled>⬇️ 9:16 Video Download လုပ်မယ်</button>
 <p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး</p>
@@ -150,6 +178,9 @@ canvas{display:none}
 
 <script>
 let songURL="",imgObj=null,recordedBlob=null,origFile=null,origURL="",dur=0,sSec=0,eSec=0,waveData=[],isTrimmed=false,fxType='fire',vizOn=true,particles=[],analyser=null,analyserData=null;
+
+// ⭐ မီးပွားအရေအတွက်
+let sparkCount=180;
 
 // ⭐ Marquee စနစ်အတွက်
 let marqueeX = -500;
@@ -171,6 +202,14 @@ function fmt(v){
 let m=Math.floor(v/60),ss=Math.floor(v%60);
 return m+":"+String(ss).padStart(2,'0');
 }
+
+// ⭐ မီးပွားအရေအတွက် ချိန်ညှိခြင်း
+const sparkInput=document.getElementById('sparkCount');
+sparkInput.addEventListener('input',()=>{
+sparkCount=Number(sparkInput.value);
+document.getElementById('sparkCountLabel').textContent=sparkCount;
+initParticles();
+});
 
 function selectFX(el,t){
 document.querySelectorAll('.fx-opt').forEach(x=>{
@@ -480,43 +519,85 @@ audioPlayer.addEventListener('ended',()=>{
 document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';
 });
 
-// ⭐ လှုပ်နေတဲ့ အဖက်လေးတွေ + Visualizer
+// ⭐⭐⭐ မီးပွားအသစ် - CapCut ပုံစံ
 function initParticles(){
 particles=[];
-for(let i=0;i<90;i++){
+
+for(let i=0;i<sparkCount;i++){
 particles.push({
 x:Math.random()*720,
 y:Math.random()*1280,
-r:Math.random()*3+1,
-speed:Math.random()*1.2+0.3,
-dx:(Math.random()-0.5)*0.6,
-alpha:Math.random()*0.8+0.2,
-phase:Math.random()*Math.PI*2
+r:Math.random()*3.2+0.8,
+speed:Math.random()*2.2+0.5,
+dx:(Math.random()-0.5)*1.5,
+alpha:Math.random()*0.75+0.2,
+phase:Math.random()*Math.PI*2,
+twinkle:Math.random()*0.08+0.02,
+tail:Math.random()*22+8
 });
 }
 }
 
 function drawParticles(){
 if(fxType==='none')return;
+
 for(let p of particles){
+
 p.y-=p.speed;
-p.x+=p.dx+Math.sin(p.phase)*0.3;
-p.phase+=0.02;
-if(p.y<-10){p.y=1290;p.x=Math.random()*720;}
-let a=p.alpha*(0.6+0.4*Math.sin(p.phase));
-if(fxType==='fire'){
-ctx.fillStyle='rgba(255,'+Math.floor(120+Math.random()*100)+',40,'+a+')';
-}else if(fxType==='snow'){
-ctx.fillStyle='rgba(255,255,255,'+a+')';
-}else if(fxType==='heart'){
-ctx.fillStyle='rgba(255,64,129,'+a+')';
+p.x+=p.dx+Math.sin(p.phase)*0.5;
+p.phase+=p.twinkle;
+
+if(p.y<-30){
+p.y=1300;
+p.x=Math.random()*720;
 }
+
+let a=p.alpha*(0.55+0.45*Math.sin(p.phase));
+
+if(fxType==='fire'){
+
+ctx.save();
+ctx.globalAlpha=a;
+ctx.shadowColor='#ff8c00';
+ctx.shadowBlur=12;
+
+ctx.strokeStyle='rgba(255,180,40,0.85)';
+ctx.lineWidth=p.r;
 ctx.beginPath();
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.moveTo(p.x,p.y+p.tail);
+ctx.lineTo(p.x-p.dx*5,p.y);
+ctx.stroke();
+
+let hue=25+Math.random()*35;
+ctx.fillStyle='hsl('+hue+',100%,60%)';
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r*1.5,0,Math.PI*2);
 ctx.fill();
-if(fxType==='heart'){
-ctx.font=(p.r*4)+'px Arial';
-ctx.fillText('❤️',p.x-p.r*2,p.y+p.r*2);
+
+ctx.restore();
+
+}else if(fxType==='snow'){
+
+ctx.save();
+ctx.globalAlpha=a;
+ctx.shadowColor='#ffffff';
+ctx.shadowBlur=8;
+ctx.fillStyle='#ffffff';
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r*1.4,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
+
+}else if(fxType==='heart'){
+
+ctx.save();
+ctx.globalAlpha=a;
+ctx.shadowColor='#ff4081';
+ctx.shadowBlur=12;
+ctx.font=(p.r*5+8)+'px Arial';
+ctx.fillText('💖',p.x,p.y);
+ctx.restore();
+
 }
 }
 }
@@ -543,7 +624,13 @@ ctx.fillRect(60,648,600,3);
 
 // ⭐⭐⭐ သီချင်းအမည် ဘယ်ဘက်မှ ညာဘက်သို့ ရွေ့မည့်စနစ်
 function drawMarquee(){
+
 let songTitle=document.getElementById('titleInput').value.trim()||"AUNG MIN THU";
+
+// ⭐ ရွေးထားတဲ့အရောင်များ
+let textColor=document.getElementById('titleColor').value;
+let glowColor=document.getElementById('glowColor').value;
+
 ctx.save();
 
 ctx.font="bold 42px Arial";
@@ -552,7 +639,6 @@ ctx.textBaseline="middle";
 
 let textWidth=ctx.measureText(songTitle).width;
 
-// စာတန်း ညာဘက်ဆုံးရောက်သွားရင် ဘယ်ဘက်အစမှ ပြန်စမယ်
 if(marqueeX>720){
 marqueeX=-textWidth-50;
 }
@@ -561,15 +647,16 @@ marqueeX=-textWidth-50;
 ctx.fillStyle="rgba(0,0,0,0.58)";
 ctx.fillRect(marqueeX-20,570,textWidth+40,80);
 
-// အလင်းရောင်
-ctx.shadowColor="#ff4081";
-ctx.shadowBlur=18;
-ctx.fillStyle="#ffffff";
+// ⭐ ရွေးချယ်ထားတဲ့ မီးအလင်းရောင်
+ctx.shadowColor=glowColor;
+ctx.shadowBlur=24;
+
+// ⭐ ရွေးချယ်ထားတဲ့ စာအရောင်
+ctx.fillStyle=textColor;
 ctx.fillText(songTitle,marqueeX,610);
 
 ctx.restore();
 
-// ဘယ်ဘက်မှ ညာဘက်သို့ ရွေ့မယ်
 marqueeX+=marqueeSpeed;
 }
 
