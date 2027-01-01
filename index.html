@@ -40,6 +40,12 @@ canvas{display:none}
 .color-box{flex:1;min-width:130px;background:#23233d;padding:10px;border-radius:12px;text-align:center}
 .color-box input{width:100%;height:42px;border:0;background:transparent;cursor:pointer}
 .spark-panel{display:block;background:#23233d;padding:12px;border-radius:12px;margin:8px 0}
+.split-box{background:#23233d;border:1px solid #00e5ff;border-radius:14px;padding:10px;margin:10px 0;display:none}
+.split-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1a1a2e;padding:8px 10px;border-radius:10px;margin:6px 0;font-size:12px}
+.split-item button{width:auto;padding:7px 10px;margin:0;font-size:12px;border-radius:9px}
+.split-item .use-btn{background:#00b0ff;color:#fff}
+.split-item .rec-btn{background:#00c853;color:#fff}
+.split-item.active{border:1px solid #FFD700}
 </style>
 </head>
 <body>
@@ -61,6 +67,12 @@ canvas{display:none}
 <audio id="audioPlayer" controls></audio>
 <video id="songVideoPreview" controls playsinline></video>
 <button id="listenBtn">▶️ သီချင်းပြန်နားထောင်မယ်</button>
+
+<div id="splitBox" class="split-box">
+<b style="color:#FFD700;font-size:13px">✂️ MP4 အရှည် ၆ မိနစ်စီ အော်တိုခွဲထားသော အပိုင်းများ</b>
+<div id="splitSummary" style="font-size:12px;color:#00e5ff;margin:4px 0 8px"></div>
+<div id="splitList"></div>
+</div>
 
 <h3>✂️ ၁-၁. သီချင်း ဖြတ်မယ် - CapCut လို</h3>
 <div style="border:2px solid #FFD700;border-radius:14px;padding:12px">
@@ -122,6 +134,12 @@ canvas{display:none}
 <div class="fx-opt active" id="vizOn" onclick="selectViz(true)">✅ <b>ထည့်မယ်</b><br><small>Video ထဲကအတိုင်း</small></div>
 <div class="fx-opt" id="vizOff" onclick="selectViz(false)">🚫 <b>မထည့်ဘူး</b></div>
 </div>
+<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+<div class="fx-opt active" id="vizBars" onclick="selectVizStyle('bars')">📊 <b>Bars</b></div>
+<div class="fx-opt" id="vizWave" onclick="selectVizStyle('wave')">〰️ <b>Wave</b></div>
+<div class="fx-opt" id="vizCircle" onclick="selectVizStyle('circle')">⭕ <b>Circle</b></div>
+<div class="fx-opt" id="vizMirror" onclick="selectVizStyle('mirror')">🎛️ <b>Mirror</b></div>
+</div>
 <p style="font-size:12px;color:#aaa;margin:8px 0 0">💡 မီးပွား + Visualizer = Video ထဲကအတိုင်း အတိအကျ!</p>
 </div>
 
@@ -130,7 +148,7 @@ canvas{display:none}
 <div class="ic">🖼️</div>
 <div>
 <b>ပုံထည့်ရန် 👆</b><br>
-<span style="font-size:12px;color:#bbb">Cover Photo</span>
+<span style="font-size:12px;color:#bbb">Cover Photo (MP4 တင်ထားရင် မရွေးလည်းရ)</span>
 <div class="fn" id="imgName">ပုံ မရွေးရသေးဘူး</div>
 </div>
 </label>
@@ -160,7 +178,7 @@ canvas{display:none}
 
 <button id="makeBtn">🎬 9:16 Video ဖန်တီးမယ်</button>
 <button id="dlBtn" disabled>⬇️ 9:16 Video Download လုပ်မယ်</button>
-<p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး</p>
+<p id="status">သီချင်းနဲ့ ပုံ ၂ ခုလုံး ရွေးပေးဦး (MP4 ဆို ပုံမလို)</p>
 </div>
 
 <div class="card">
@@ -174,9 +192,10 @@ canvas{display:none}
 <p class="ft">AMT MUSIC COVER AI<small>Made by ❤️</small></p>
 
 <script>
-let songURL="",imgObj=null,recordedBlob=null,origFile=null,origURL="",dur=0,sSec=0,eSec=0,waveData=[],isTrimmed=false,fxType='fire',vizOn=true,particles=[],analyser=null,analyserData=null;
+let songURL="",imgObj=null,recordedBlob=null,origFile=null,origURL="",dur=0,sSec=0,eSec=0,waveData=[],isTrimmed=false,fxType='fire',vizOn=true,vizStyle='bars',particles=[],analyser=null,analyserData=null;
 let sparkCount=180;
 let isSongVideo=false;
+let activeSegment=null;
 
 /* 🌈 သီတံရောင်စာတန်းနှင့် LED အတွက် */
 let marqueeX=30;
@@ -229,8 +248,63 @@ document.getElementById('vizOn').classList.toggle('active',on);
 document.getElementById('vizOff').classList.toggle('active',!on);
 }
 
+function selectVizStyle(style){
+vizStyle=style;
+['bars','wave','circle','mirror'].forEach(k=>{
+let el=document.getElementById('viz'+k.charAt(0).toUpperCase()+k.slice(1));
+if(el)el.classList.toggle('active',k===style);
+});
+}
+
 function checkReady(){
-if(songURL&&imgObj)status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ";
+if(songURL && (imgObj || isSongVideo))status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ";
+}
+
+function buildSplitList(totalSec){
+let box=document.getElementById('splitBox');
+let list=document.getElementById('splitList');
+let sum=document.getElementById('splitSummary');
+list.innerHTML='';
+activeSegment=null;
+if(!isSongVideo || !totalSec || totalSec <= 360){
+box.style.display='none';
+return;
+}
+let segLen=360;
+let count=Math.ceil(totalSec/segLen);
+sum.textContent='စုစုပေါင်း '+count+' ပုဒ် (၆ မိနစ်စီ + နောက်ဆုံးအပိုင်း)';
+for(let i=0;i<count;i++){
+let st=i*segLen;
+let en=Math.min(totalSec,(i+1)*segLen);
+let row=document.createElement('div');
+row.className='split-item';
+row.id='segRow_'+i;
+row.innerHTML='<div><b>အပိုင်း '+(i+1)+'</b> ('+fmt(st)+' - '+fmt(en)+')</div>'+
+'<div style="display:flex;gap:6px">'+
+'<button type="button" class="use-btn" onclick="useSegment('+i+','+st+','+en+')">ထည့်သုံး</button>'+
+'<button type="button" class="rec-btn" onclick="recordSegment('+i+','+st+','+en+')">ဖမ်းယူ</button>'+
+'</div>';
+list.appendChild(row);
+}
+box.style.display='block';
+}
+
+function useSegment(idx,st,en){
+activeSegment={idx,st,en};
+sSec=st;
+eSec=en>=dur?0:en;
+let pl=getActiveMediaPlayer();
+pl.currentTime=st;
+document.querySelectorAll('.split-item').forEach(r=>r.classList.remove('active'));
+let row=document.getElementById('segRow_'+idx);
+if(row)row.classList.add('active');
+upd();
+status.textContent='အပိုင်း '+(idx+1)+' ('+fmt(st)+' - '+fmt(en)+') ကို ထည့်သုံးရန် ရွေးထားပြီး ✅';
+}
+
+async function recordSegment(idx,st,en){
+useSegment(idx,st,en);
+await runMakeVideo(st,en);
 }
 
 songInput.onchange=e=>{
@@ -255,6 +329,7 @@ songVideoPreview.pause();
 songVideoPreview.style.display='none';
 audioPlayer.src=songURL;
 audioPlayer.style.display='block';
+document.getElementById('splitBox').style.display='none';
 }
 listenBtn.style.display='block';
 loadWave(f);
@@ -276,13 +351,18 @@ imgObj.src=url;
 
 listenBtn.onclick=()=>{
 let pl=getActiveMediaPlayer();
-pl.currentTime=0;
+pl.currentTime=sSec||0;
 pl.play();
 };
 
 function upd(){
 let pl=getActiveMediaPlayer();
-if(pl.duration&&isFinite(pl.duration))dur=pl.duration;
+if(pl.duration&&isFinite(pl.duration)){
+dur=pl.duration;
+if(isSongVideo && dur>360 && document.getElementById('splitList').children.length===0){
+buildSplitList(dur);
+}
+}
 let end=eSec===0?dur:eSec;
 document.getElementById('capTotal').textContent=dur?fmt(dur)+(isTrimmed?' (✂️ ဖြတ်ပြီးသား)':''):'-';
 document.getElementById('capS').textContent=fmt(sSec);
@@ -542,6 +622,7 @@ songURL=origURL;
 isTrimmed=false;
 sSec=0;
 eSec=0;
+activeSegment=null;
 document.getElementById('capDoneTxt').style.display='none';
 upd();
 }
@@ -555,7 +636,12 @@ audioPlayer.addEventListener('ended',()=>{
 document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';
 });
 
-songVideoPreview.addEventListener('loadedmetadata',upd);
+songVideoPreview.addEventListener('loadedmetadata',()=>{
+upd();
+if(songVideoPreview.duration && isFinite(songVideoPreview.duration)){
+buildSplitList(songVideoPreview.duration);
+}
+});
 songVideoPreview.addEventListener('timeupdate',upd);
 songVideoPreview.addEventListener('pause',()=>{
 document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';
@@ -635,6 +721,56 @@ ctx.restore();
 function drawVisualizer(){
 if(!vizOn||!analyser||!analyserData)return;
 analyser.getByteFrequencyData(analyserData);
+if(vizStyle==='wave'){
+ctx.save();
+ctx.beginPath();
+ctx.lineWidth=4;
+ctx.strokeStyle='#00e5ff';
+for(let i=0;i<64;i++){
+let v=analyserData[i]/255;
+let x=40+(i/63)*640;
+let y=650+(v-0.5)*110;
+if(i===0)ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+}
+ctx.stroke();
+ctx.restore();
+return;
+}
+if(vizStyle==='circle'){
+ctx.save();
+let cx=360,cy=650,baseR=55;
+ctx.beginPath();
+for(let i=0;i<64;i++){
+let v=analyserData[i]/255;
+let ang=(i/64)*Math.PI*2;
+let r=baseR+v*48;
+let x=cx+Math.cos(ang)*r;
+let y=cy+Math.sin(ang)*r;
+if(i===0)ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+}
+ctx.closePath();
+ctx.lineWidth=4;
+ctx.strokeStyle='#FFD700';
+ctx.stroke();
+ctx.restore();
+return;
+}
+if(vizStyle==='mirror'){
+let bars=24,bw=360/bars;
+for(let i=0;i<bars;i++){
+let v=analyserData[i]/255;
+let h=v*75+4;
+ctx.fillStyle='#ff4081';
+ctx.fillRect(360+i*bw,650-h,bw-3,h);
+ctx.fillRect(360-(i+1)*bw,650-h,bw-3,h);
+ctx.fillStyle='#00e5ff';
+ctx.fillRect(360+i*bw,650,bw-3,h*0.6);
+ctx.fillRect(360-(i+1)*bw,650,bw-3,h*0.6);
+}
+return;
+}
 let bars=32,bw=720/bars;
 ctx.fillStyle='rgba(0,0,0,0.25)';
 ctx.fillRect(0,590,720,120);
@@ -726,10 +862,16 @@ ctx.restore();
 
 function drawFrame(){
 let cw=720,ch=1280;
+ctx.clearRect(0,0,cw,ch);
+if(imgObj){
 let sc=Math.max(cw/imgObj.width,ch/imgObj.height);
 let w=imgObj.width*sc,h=imgObj.height*sc;
-ctx.clearRect(0,0,cw,ch);
 ctx.drawImage(imgObj,(cw-w)/2,(ch-h)/2,w,h);
+}else if(isSongVideo && songVideoPreview.videoWidth && songVideoPreview.videoHeight){
+let sc=Math.max(cw/songVideoPreview.videoWidth,ch/songVideoPreview.videoHeight);
+let w=songVideoPreview.videoWidth*sc,h=songVideoPreview.videoHeight*sc;
+ctx.drawImage(songVideoPreview,(cw-w)/2,(ch-h)/2,w,h);
+}
 
 let g=ctx.createLinearGradient(0,0,0,1280);
 g.addColorStop(0,'rgba(0,0,0,0.15)');
@@ -759,12 +901,12 @@ drawLEDBorder();
 animationTick++;
 }
 
-makeBtn.onclick=async()=>{
+async function runMakeVideo(startAt=null,endAt=null){
 if(!songURL){
 alert("သီချင်း အရင် ရွေးပေးဦး 🙏");
 return;
 }
-if(!imgObj){
+if(!imgObj && !isSongVideo){
 alert("ပုံ အရင် ရွေးပေးဦး 🙏");
 return;
 }
@@ -780,8 +922,10 @@ ledHue=0;
 animationTick=0;
 initParticles();
 
-let iv=null,ac=null,rec=null,stream=null;
+let iv=null,ac=null,rec=null,stream=null,stopTimer=null;
 let pl=getActiveMediaPlayer();
+let segStart = startAt!==null ? startAt : (activeSegment ? activeSegment.st : sSec);
+let segEnd = endAt!==null ? endAt : (activeSegment ? activeSegment.en : (eSec>0?eSec:0));
 
 try{
 drawFrame();
@@ -819,6 +963,7 @@ if(e.data.size>0)chs.push(e.data);
 
 rec.onstop=()=>{
 clearInterval(iv);
+if(stopTimer)clearTimeout(stopTimer);
 recordedBlob=new Blob(chs,{type:'video/webm'});
 outVideo.src=URL.createObjectURL(recordedBlob);
 outVideo.style.display='block';
@@ -834,16 +979,23 @@ ac.close();
 };
 
 pl.pause();
-pl.currentTime=0;
+pl.currentTime=segStart||0;
 await pl.play();
 rec.start();
 
+if(segEnd && segEnd>segStart){
+stopTimer=setTimeout(()=>{
+pl.pause();
+if(rec&&rec.state!=='inactive')rec.stop();
+},(segEnd-segStart)*1000);
+}
 pl.onended=()=>{
 if(rec&&rec.state!=='inactive')rec.stop();
 };
 }catch(err){
 console.error(err);
 if(iv)clearInterval(iv);
+if(stopTimer)clearTimeout(stopTimer);
 if(stream)stream.getTracks().forEach(t=>t.stop());
 if(ac&&ac.state!=='closed')ac.close();
 makeBtn.disabled=false;
@@ -851,8 +1003,8 @@ makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";
 status.textContent="❌ Video ဖန်တီးမရပါ။ Browser ကို ပြန်ဖွင့်စမ်းပါ။";
 alert("Video ဖန်တီးရာမှာ အမှားရှိနေပါတယ်။ "+err.message);
 }
-};
-
+}
+makeBtn.onclick=()=>runMakeVideo();
 downloadBtn.onclick=()=>{
 if(!recordedBlob){
 alert("Video အရင် ဖန်တီးပေးဦး 🙏");
