@@ -19,9 +19,9 @@ h3{margin:14px 0 8px;text-align:left}
 input[type=file]{display:none}
 input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#23233d;color:#fff;text-align:center}
 button{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:none;font-size:16px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
 #makeBtn{background:linear-gradient(90deg,#ff4081,#ff9100);color:#fff}
 #dlBtn{background:#00c853;color:#fff}
-#dlBtn:disabled{background:#555;color:#bbb}
 #listenBtn{background:#00b0ff;color:#fff;display:none}
 #preview{width:100%;border-radius:14px;display:none;margin:10px 0;border:3px solid #00e5ff}
 #audioPlayer{width:100%;display:none}
@@ -49,7 +49,6 @@ canvas{display:none}
 <div class="card">
 
 <h3>၁။ သီချင်း / MP4 Video ရွေး</h3>
-
 <label class="up" for="songInput">
 <div class="ic">🎵</div>
 <div>
@@ -60,15 +59,11 @@ canvas{display:none}
 </label>
 
 <input type="file" id="songInput" accept="audio/*,video/mp4,.mp3,.wav,.m4a,.mp4">
-
 <audio id="audioPlayer" controls></audio>
 <button id="listenBtn">▶️ သီချင်းပြန်နားထောင်မယ်</button>
-
-<!-- MP4 မူရင်းဗီဒီယိုကို Cover အဖြစ် အသုံးပြုရန် -->
 <video id="coverVideo" muted playsinline preload="auto" style="display:none"></video>
 
 <h3>✂️ ၁-၁။ သီချင်း ဖြတ်မယ် - CapCut လို</h3>
-
 <div style="border:2px solid #FFD700;border-radius:14px;padding:12px">
 
 <p style="font-size:13px;margin:0">
@@ -116,35 +111,28 @@ canvas{display:none}
 <button type="button" onclick="capPrev()" style="flex:1;background:#00b0ff">⏮️ ဖြတ်ထားတာ နားထောင်မယ်</button>
 <button type="button" id="capDoneBtn" onclick="capDone()" style="flex:1;background:linear-gradient(90deg,#00c853,#00e676)">✅ DONE - ဖြတ်မယ်!</button>
 </div>
-
 <button type="button" onclick="capReset()" style="background:#2d2d4a;border:1px solid #555">🔄 မူရင်း ပြန်ယူမယ်</button>
 <p id="capDoneTxt" style="font-size:13px;color:#a5ff8a;display:none">✅ ဖြတ်ပြီးပြီ! ပုံ သို့မဟုတ် MP4 ရွေးပြီး Video လုပ်လို့ ရပြီ!</p>
 </div>
 
 <h3>✨ ၁-၂။ လှုပ်နေတဲ့ အဖက်လေးတွေ ရွေး!</h3>
-
 <div style="border:2px solid #00e5ff;border-radius:14px;padding:12px">
 <p style="font-size:13px;margin:0 0 8px;color:#00e5ff">👆 Video ထဲမှာ ဘယ်လို အဖက်လေး လှုပ်ချင်လဲ?</p>
-
 <div style="display:flex;gap:6px">
 <div class="fx-opt active" onclick="selectFX(this,'fire')">🔥<br><b>မီးပွား</b><br><small>Video ထဲကအတိုင်း</small></div>
 <div class="fx-opt" onclick="selectFX(this,'snow')">❄️<br><b>နှင်း</b><br><small>အေးအေး</small></div>
 <div class="fx-opt" onclick="selectFX(this,'heart')">💖<br><b>အသည်းလေး</b><br><small>အချစ်</small></div>
 <div class="fx-opt" onclick="selectFX(this,'none')">🚫<br><b>မထည့်ဘူး</b><br><small>ရိုးရိုး</small></div>
 </div>
-
 <p style="font-size:13px;margin:12px 0 4px">🎵 သီချင်းနဲ့ လှုပ်တဲ့ အသံလှိုင်း (Visualizer):</p>
-
 <div style="display:flex;gap:6px">
 <div class="fx-opt active" id="vizOn" onclick="selectViz(true)">✅ <b>ထည့်မယ်</b><br><small>Video ထဲကအတိုင်း</small></div>
 <div class="fx-opt" id="vizOff" onclick="selectViz(false)">🚫 <b>မထည့်ဘူး</b></div>
 </div>
-
 <p style="font-size:12px;color:#aaa;margin:8px 0 0">💡 မီးပွား + Visualizer = Video ထဲကအတိုင်း!</p>
 </div>
 
 <h3>၂။ Cover ပုံရွေး (မရွေးလည်းရ)</h3>
-
 <label class="up img" for="imgInput">
 <div class="ic">🖼️</div>
 <div>
@@ -153,30 +141,18 @@ canvas{display:none}
 <div class="fn" id="imgName">ပုံ မရွေးရသေးလည်း ရတယ်</div>
 </div>
 </label>
-
 <input type="file" id="imgInput" accept="image/*">
 <img id="preview">
-
-<p style="font-size:12px;color:#00e5ff;text-align:center">
-💡 ပုံမရွေးထားရင် MP4 မူရင်းဗီဒီယိုကို Cover အဖြစ် သုံးမယ်။
-</p>
+<p style="font-size:12px;color:#00e5ff;text-align:center">💡 ပုံမရွေးထားရင် MP4 မူရင်းဗီဒီယိုကို Cover အဖြစ် သုံးမယ်။</p>
 
 <h3>၃။ သီချင်းနာမည်</h3>
 <input type="text" id="titleInput" value="AUNG MIN THU - Music Cover">
 
 <h3>🎨 ၃-၁။ စာတန်းအလှဆင်မယ်</h3>
-
 <div class="color-panel">
-<label class="color-box">
-<b>📝 စာအရောင်</b><br>
-<input type="color" id="titleColor" value="#ffffff">
-</label>
-<label class="color-box">
-<b>✨ မီးအလင်းအရောင်</b><br>
-<input type="color" id="glowColor" value="#ff4081">
-</label>
+<label class="color-box"><b>📝 စာအရောင်</b><br><input type="color" id="titleColor" value="#ffffff"></label>
+<label class="color-box"><b>✨ မီးအလင်းအရောင်</b><br><input type="color" id="glowColor" value="#ff4081"></label>
 </div>
-
 <label class="spark-panel">
 🔥 မီးပွား အရေအတွက် - <b id="sparkCountLabel" style="color:#ff4081">180</b>
 <input type="range" id="sparkCount" min="50" max="500" step="10" value="180">
@@ -186,7 +162,6 @@ canvas{display:none}
 <button id="makeBtn">🎬 9:16 Video ဖန်တီးမယ်</button>
 <button id="dlBtn" disabled>⬇️ 9:16 Video Download လုပ်မယ်</button>
 <p id="status">သီချင်းနဲ့ ပုံ သို့မဟုတ် MP4 ရွေးပေးဦး</p>
-
 </div>
 
 <div class="card">
@@ -202,13 +177,7 @@ canvas{display:none}
 <script>
 let songURL="",imgObj=null,recordedBlob=null,origFile=null,origURL="",dur=0,sSec=0,eSec=0,waveData=[],isTrimmed=false,fxType='fire',vizOn=true,particles=[],analyser=null,analyserData=null;
 let sparkCount=180;
-
-let marqueeX=30;
-let marqueeDir=1;
-let marqueeSpeed=3;
-let rainbowHue=0;
-let ledHue=0;
-let animationTick=0;
+let marqueeX=30,marqueeDir=1,marqueeSpeed=3,rainbowHue=0,ledHue=0,animationTick=0;
 
 const songInput=document.getElementById('songInput');
 const imgInput=document.getElementById('imgInput');
@@ -223,7 +192,16 @@ const canvas=document.getElementById('canvas');
 const ctx=canvas.getContext('2d');
 const outVideo=document.getElementById('outVideo');
 
+let audioContext=null;
+let audioSource=null;
+let audioDestination=null;
+let recording=false;
+let recordingTimer=null;
+let drawInterval=null;
+let finishRecording=null;
+
 function fmt(v){
+if(!isFinite(v)||v<0)v=0;
 let m=Math.floor(v/60),ss=Math.floor(v%60);
 return m+":"+String(ss).padStart(2,'0');
 }
@@ -251,28 +229,30 @@ document.getElementById('vizOff').classList.toggle('active',!on);
 }
 
 function checkReady(){
-if(songURL&&(imgObj||(coverVideo.src&&coverVideo.readyState>=2))){
+let hasCover=!!imgObj||(coverVideo.src&&coverVideo.readyState>=2);
+if(songURL&&hasCover){
 status.textContent="အဆင်သင့် ✅ Video လုပ်လို့ရပြီ";
 }else{
 status.textContent="သီချင်းနဲ့ Cover ပုံ သို့မဟုတ် MP4 ရွေးပေးပါ";
 }
 }
 
-/* MP3 / WAV / MP4 ရွေးချယ်ခြင်း */
 songInput.onchange=e=>{
 let f=e.target.files[0];
 if(!f)return;
 
+if(origURL)URL.revokeObjectURL(origURL);
 origFile=f;
 origURL=URL.createObjectURL(f);
 isTrimmed=false;
 sSec=0;
 eSec=0;
+dur=0;
 
 document.getElementById('songName').textContent="✅ "+f.name;
-
 songURL=origURL;
 audioPlayer.src=songURL;
+audioPlayer.load();
 audioPlayer.style.display='block';
 listenBtn.style.display='block';
 
@@ -281,11 +261,8 @@ let isMP4=f.type.startsWith('video/')||f.name.toLowerCase().endsWith('.mp4');
 if(isMP4){
 coverVideo.src=origURL;
 coverVideo.load();
-
-coverVideo.onloadeddata=()=>{
-checkReady();
-};
-
+coverVideo.onloadeddata=()=>checkReady();
+coverVideo.onerror=()=>checkReady();
 }else{
 coverVideo.pause();
 coverVideo.removeAttribute('src');
@@ -300,13 +277,10 @@ setTimeout(upd,500);
 imgInput.onchange=e=>{
 let f=e.target.files[0];
 if(!f)return;
-
 document.getElementById('imgName').textContent="✅ "+f.name;
-
 let url=URL.createObjectURL(f);
 preview.src=url;
 preview.style.display='block';
-
 imgObj=new Image();
 imgObj.onload=()=>checkReady();
 imgObj.src=url;
@@ -314,12 +288,11 @@ imgObj.src=url;
 
 listenBtn.onclick=()=>{
 audioPlayer.currentTime=0;
-audioPlayer.play();
+audioPlayer.play().catch(()=>{});
 };
 
 function upd(){
 if(audioPlayer.duration&&isFinite(audioPlayer.duration))dur=audioPlayer.duration;
-
 let end=eSec===0?dur:eSec;
 
 document.getElementById('capTotal').textContent=dur?fmt(dur)+(isTrimmed?' (✂️ ဖြတ်ပြီးသား)':''):'-';
@@ -332,11 +305,9 @@ document.getElementById('capETip').textContent=eSec===0?'END':fmt(eSec);
 
 let sp=dur?sSec/dur*100:0;
 let ep=dur?(eSec===0?100:eSec/dur*100):100;
-
 let sel=document.getElementById('capSel');
 sel.style.left=sp+'%';
 sel.style.right=(100-ep)+'%';
-
 document.getElementById('capSH').style.left='calc('+sp+'% - 0px)';
 document.getElementById('capEH').style.left='calc('+ep+'% - 52px)';
 
@@ -350,19 +321,14 @@ drawWave();
 function drawWave(){
 let cv=document.getElementById('waveCv');
 if(!cv)return;
-
 let w=cv.parentElement.clientWidth;
 if(!w)return;
-
 cv.width=w;
 cv.height=100;
-
 let c=cv.getContext('2d');
 c.clearRect(0,0,w,100);
-
 let sp=dur?sSec/dur*100:0;
 let ep=dur?(eSec===0?100:eSec/dur*100):100;
-
 for(let i=0;i<100;i++){
 let h=waveData.length?waveData[i]*80+8:12;
 let x=i/100*w;
@@ -379,9 +345,7 @@ let buf=await file.arrayBuffer();
 let ab=await ac.decodeAudioData(buf.slice(0));
 let ch=ab.getChannelData(0);
 let step=Math.max(1,Math.floor(ch.length/100));
-
 waveData=[];
-
 for(let i=0;i<100;i++){
 let mx=0;
 for(let j=0;j<step;j++){
@@ -390,10 +354,8 @@ if(v>mx)mx=v;
 }
 waveData.push(mx);
 }
-
-ac.close();
+await ac.close();
 drawWave();
-
 }catch(e){
 waveData=[];
 drawWave();
@@ -401,13 +363,8 @@ drawWave();
 }
 
 function playFrom(sec){
-if(!audioPlayer.src){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
-audioPlayer.currentTime=Math.max(0,Math.min(dur-0.1,sec));
-
+if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}
+audioPlayer.currentTime=Math.max(0,Math.min(Math.max(0,dur-0.1),sec));
 if(audioPlayer.paused){
 audioPlayer.play().catch(()=>{});
 document.getElementById('capPlayBtn').textContent='⏸️ ရပ်မယ်';
@@ -415,47 +372,32 @@ document.getElementById('capPlayBtn').textContent='⏸️ ရပ်မယ်';
 }
 
 function drag(el,isStart){
-el.addEventListener('touchstart',function(ev){
-ev.preventDefault();
-},{passive:false});
-
+el.addEventListener('touchstart',ev=>ev.preventDefault(),{passive:false});
 el.addEventListener('pointerdown',function(ev){
-if(!dur){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
+if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}
 ev.preventDefault();
-
 try{el.setPointerCapture(ev.pointerId)}catch(e){}
-
 let tr=document.getElementById('capTrack');
-
 function mv(e){
 let r=tr.getBoundingClientRect();
 let p=(e.clientX-r.left)/r.width*100;
 p=Math.max(0,Math.min(100,p));
-
 if(!dur)return;
-
 if(isStart){
 sSec=Math.min(dur*p/100,(eSec===0?dur:eSec)-0.5);
 }else{
 eSec=Math.max(dur*p/100,sSec+0.5);
 if(eSec>=dur-0.5)eSec=0;
 }
-
 document.getElementById('capDoneTxt').style.display='none';
 upd();
 playFrom(isStart?sSec:(eSec===0?dur-2:eSec-2));
 }
-
 function up(){
 el.removeEventListener('pointermove',mv);
 el.removeEventListener('pointerup',up);
 el.removeEventListener('pointercancel',up);
 }
-
 el.addEventListener('pointermove',mv);
 el.addEventListener('pointerup',up);
 el.addEventListener('pointercancel',up);
@@ -468,20 +410,15 @@ drag(document.getElementById('capEH'),false);
 document.getElementById('capTrack').addEventListener('click',function(e){
 if(e.target.closest('#capSH')||e.target.closest('#capEH'))return;
 if(!dur)return;
-
 let r=this.getBoundingClientRect();
 let p=(e.clientX-r.left)/r.width*100;
 playFrom(dur*p/100);
 });
 
 function capPlay(){
-if(!audioPlayer.src){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
+if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}
 if(audioPlayer.paused){
-audioPlayer.play();
+audioPlayer.play().catch(()=>{});
 document.getElementById('capPlayBtn').textContent='⏸️ ရပ်မယ်';
 }else{
 audioPlayer.pause();
@@ -490,39 +427,26 @@ document.getElementById('capPlayBtn').textContent='▶️ သီချင်း 
 }
 
 function capFine(w,d){
-if(!dur){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
+if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}
 if(w==='s'){
 sSec=Math.max(0,Math.min(sSec+d,(eSec===0?dur:eSec)-0.5));
 playFrom(sSec);
 }else{
 let cur=eSec===0?dur:eSec;
 let ne=cur+d;
-
 if(ne>=dur-0.5)eSec=0;
 else eSec=Math.max(sSec+0.5,ne);
-
 playFrom(eSec===0?dur-2:eSec-2);
 }
-
 document.getElementById('capDoneTxt').style.display='none';
 upd();
 }
 
 function capPrev(){
-if(!audioPlayer.src){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
+if(!audioPlayer.src){alert('သီချင်း အရင် ရွေးပါ!');return;}
 audioPlayer.currentTime=sSec;
-audioPlayer.play();
-
+audioPlayer.play().catch(()=>{});
 let end=eSec===0?dur:eSec;
-
 let c=setInterval(()=>{
 if(audioPlayer.currentTime>=end){
 audioPlayer.pause();
@@ -533,63 +457,45 @@ clearInterval(c);
 
 async function capDone(){
 let end=eSec===0?dur:eSec;
-
-if(!dur){
-alert('သီချင်း အရင် ရွေးပါ!');
-return;
-}
-
+if(!dur){alert('သီချင်း အရင် ရွေးပါ!');return;}
 if(sSec===0&&end>=dur){
 alert('ဖြတ်စရာ မရှိဘူး - 🟡 / 🔴 ကို အရင် ဆွဲပါ!');
 return;
 }
-
 let btn=document.getElementById('capDoneBtn');
 btn.textContent='⏳ ဖြတ်နေတယ်...';
 btn.disabled=true;
-
 try{
 let ac=new (window.AudioContext||window.webkitAudioContext)();
 let buf=await origFile.arrayBuffer();
 let ab=await ac.decodeAudioData(buf.slice(0));
-
 let sr=ab.sampleRate;
 let st=Math.floor(sSec*sr);
 let en=Math.floor(end*sr);
 let len=en-st;
-
 let off=ac.createBuffer(ab.numberOfChannels,len,sr);
-
 for(let c=0;c<ab.numberOfChannels;c++){
 let d=ab.getChannelData(c);
 let o=off.getChannelData(c);
 for(let i=0;i<len;i++)o[i]=d[st+i];
 }
-
 let wav=encWAV(off);
 let blob=new Blob([wav],{type:'audio/wav'});
 let nu=URL.createObjectURL(blob);
-
 audioPlayer.pause();
 audioPlayer.src=nu;
 audioPlayer.load();
-
 songURL=nu;
 isTrimmed=true;
 sSec=0;
 eSec=0;
-
 document.getElementById('songName').textContent='✅ ✂️ ဖြတ်ပြီးသား - '+fmt(len/sr)+' | '+origFile.name;
 document.getElementById('capDoneTxt').style.display='block';
-
 btn.textContent='✅ ဖြတ်ပြီးပြီ!';
 btn.disabled=false;
-
 await ac.close();
-
 alert('✅ ဖြတ်ပြီးပြီ! သီချင်းက '+fmt(len/sr)+' ပဲ ကျန်တယ်!');
 setTimeout(upd,500);
-
 }catch(e){
 console.log(e);
 alert('❌ ဖြတ်မရဘူး! MP4 ဖိုင်ဆိုရင် MP3 အဖြစ်ပြောင်းပြီး ပြန်စမ်းပါ။');
@@ -602,15 +508,10 @@ function encWAV(b){
 let n=b.numberOfChannels,sr=b.sampleRate;
 let ab=new ArrayBuffer(b.length*n*2+44);
 let v=new DataView(ab);
-
-function ws(o,s){
-for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));
-}
-
+function ws(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
 ws(0,'RIFF');
 v.setUint32(4,36+b.length*n*2,true);
-ws(8,'WAVE');
-ws(12,'fmt ');
+ws(8,'WAVE');ws(12,'fmt ');
 v.setUint32(16,16,true);
 v.setUint16(20,1,true);
 v.setUint16(22,n,true);
@@ -620,9 +521,7 @@ v.setUint16(32,n*2,true);
 v.setUint16(34,16,true);
 ws(36,'data');
 v.setUint32(40,b.length*n*2,true);
-
 let off=44;
-
 for(let i=0;i<b.length;i++){
 for(let c=0;c<n;c++){
 let s=Math.max(-1,Math.min(1,b.getChannelData(c)[i]));
@@ -635,39 +534,36 @@ return ab;
 
 function capReset(){
 if(!origFile)return;
-
 audioPlayer.pause();
 audioPlayer.src=origURL;
 audioPlayer.load();
-
 songURL=origURL;
 isTrimmed=false;
 sSec=0;
 eSec=0;
-
 document.getElementById('capDoneTxt').style.display='none';
-upd();
+setTimeout(upd,300);
 }
 
-audioPlayer.addEventListener('loadedmetadata',upd);
+audioPlayer.addEventListener('loadedmetadata',()=>{
+dur=audioPlayer.duration||0;
+upd();
+checkReady();
+});
 audioPlayer.addEventListener('timeupdate',upd);
-
 audioPlayer.addEventListener('pause',()=>{
 document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';
 });
-
 audioPlayer.addEventListener('ended',()=>{
 document.getElementById('capPlayBtn').textContent='▶️ သီချင်း ဖွင့်မယ်';
 });
 
-/* မီးပွား၊ နှင်း၊ အသည်း */
+/* Effects */
 function initParticles(){
 particles=[];
-
 for(let i=0;i<sparkCount;i++){
 particles.push({
-x:Math.random()*720,
-y:Math.random()*1280,
+x:Math.random()*720,y:Math.random()*1280,
 r:Math.random()*3.2+0.8,
 speed:Math.random()*2.2+0.5,
 dx:(Math.random()-0.5)*1.5,
@@ -681,19 +577,12 @@ tail:Math.random()*22+8
 
 function drawParticles(){
 if(fxType==='none')return;
-
 for(let p of particles){
 p.y-=p.speed;
 p.x+=p.dx+Math.sin(p.phase)*0.5;
 p.phase+=p.twinkle;
-
-if(p.y<-30){
-p.y=1300;
-p.x=Math.random()*720;
-}
-
+if(p.y<-30){p.y=1300;p.x=Math.random()*720;}
 let a=p.alpha*(0.55+0.45*Math.sin(p.phase));
-
 if(fxType==='fire'){
 ctx.save();
 ctx.globalAlpha=a;
@@ -705,25 +594,22 @@ ctx.beginPath();
 ctx.moveTo(p.x,p.y+p.tail);
 ctx.lineTo(p.x-p.dx*5,p.y);
 ctx.stroke();
-
 let hue=25+Math.random()*35;
 ctx.fillStyle='hsl('+hue+',100%,60%)';
 ctx.beginPath();
 ctx.arc(p.x,p.y,p.r*1.5,0,Math.PI*2);
 ctx.fill();
 ctx.restore();
-
 }else if(fxType==='snow'){
 ctx.save();
 ctx.globalAlpha=a;
-ctx.shadowColor='#ffffff';
+ctx.shadowColor='#fff';
 ctx.shadowBlur=8;
-ctx.fillStyle='#ffffff';
+ctx.fillStyle='#fff';
 ctx.beginPath();
 ctx.arc(p.x,p.y,p.r*1.4,0,Math.PI*2);
 ctx.fill();
 ctx.restore();
-
 }else if(fxType==='heart'){
 ctx.save();
 ctx.globalAlpha=a;
@@ -738,302 +624,263 @@ ctx.restore();
 
 function drawVisualizer(){
 if(!vizOn||!analyser||!analyserData)return;
-
 analyser.getByteFrequencyData(analyserData);
-
 let bars=32,bw=720/bars;
-
 ctx.fillStyle='rgba(0,0,0,0.25)';
 ctx.fillRect(0,590,720,120);
-
 for(let i=0;i<bars;i++){
 let v=analyserData[i*2]/255;
 let h=v*90+4;
 let x=360+(i-bars/2)*bw;
-
 let grad=ctx.createLinearGradient(0,710,0,710-h);
 grad.addColorStop(0,'#ff4081');
 grad.addColorStop(1,'#FFD700');
-
 ctx.fillStyle=grad;
 ctx.fillRect(x+2,710-h,bw-4,h);
 }
-
 ctx.fillStyle='rgba(255,255,255,0.9)';
 ctx.fillRect(60,648,600,3);
 }
 
-/* သက်တံရောင် ရွေ့လျားစာတန်း */
 function drawMarquee(){
 let songTitle=document.getElementById('titleInput').value.trim()||"AUNG MIN THU";
-
 ctx.save();
 ctx.font="bold 42px Arial";
 ctx.textAlign="left";
 ctx.textBaseline="middle";
-
 let textWidth=ctx.measureText(songTitle).width;
 let left=25;
 let right=Math.max(left,695-textWidth);
-
 marqueeX+=marqueeSpeed*marqueeDir;
-
-if(marqueeX>=right){
-marqueeX=right;
-marqueeDir=-1;
-}
-
-if(marqueeX<=left){
-marqueeX=left;
-marqueeDir=1;
-}
-
+if(marqueeX>=right){marqueeX=right;marqueeDir=-1;}
+if(marqueeX<=left){marqueeX=left;marqueeDir=1;}
 ctx.fillStyle="rgba(0,0,0,0.58)";
 ctx.fillRect(10,570,700,80);
-
 rainbowHue=(rainbowHue+2)%360;
-
 let rainbow=ctx.createLinearGradient(marqueeX,0,marqueeX+textWidth,0);
-
 rainbow.addColorStop(0,'hsl('+rainbowHue+',100%,65%)');
 rainbow.addColorStop(0.25,'hsl('+((rainbowHue+70)%360)+',100%,65%)');
 rainbow.addColorStop(0.5,'hsl('+((rainbowHue+140)%360)+',100%,65%)');
 rainbow.addColorStop(0.75,'hsl('+((rainbowHue+210)%360)+',100%,65%)');
 rainbow.addColorStop(1,'hsl('+((rainbowHue+280)%360)+',100%,65%)');
-
 let flicker=18+Math.abs(Math.sin(animationTick*0.16))*22;
-
-ctx.shadowColor='hsl('+rainbowHue+',100%,65%)';
+ctx.shadowColor=document.getElementById('glowColor').value;
 ctx.shadowBlur=flicker;
 ctx.fillStyle=rainbow;
 ctx.fillText(songTitle,marqueeX,610);
 ctx.restore();
 }
 
-/* LED ဘောင် */
 function drawLEDBorder(){
 ledHue=(ledHue+2)%360;
-
 ctx.save();
 ctx.lineWidth=12;
 ctx.lineJoin='round';
 ctx.shadowBlur=28;
-
 let led=ctx.createLinearGradient(0,0,720,1280);
-
 led.addColorStop(0,'hsl('+ledHue+',100%,60%)');
 led.addColorStop(0.25,'hsl('+((ledHue+90)%360)+',100%,60%)');
 led.addColorStop(0.5,'hsl('+((ledHue+180)%360)+',100%,60%)');
 led.addColorStop(0.75,'hsl('+((ledHue+270)%360)+',100%,60%)');
 led.addColorStop(1,'hsl('+ledHue+',100%,60%)');
-
 ctx.strokeStyle=led;
 ctx.shadowColor='hsl('+ledHue+',100%,65%)';
 ctx.strokeRect(9,9,702,1262);
-
 ctx.lineWidth=3;
 ctx.shadowBlur=12;
 ctx.strokeStyle='rgba(255,255,255,0.8)';
 ctx.strokeRect(19,19,682,1252);
-
 ctx.restore();
 }
 
-/* ပုံ သို့မဟုတ် မူရင်း MP4 ကို Cover အဖြစ် အသုံးပြုမယ် */
 function drawFrame(){
-
-let cw=720,ch=1280;
-
 let source=imgObj;
-
-if(!source&&coverVideo.src&&coverVideo.readyState>=2){
-source=coverVideo;
-}
-
+if(!source&&coverVideo.src&&coverVideo.readyState>=2)source=coverVideo;
 if(!source)return;
-
 let sw=source.videoWidth||source.width;
 let sh=source.videoHeight||source.height;
-
 if(!sw||!sh)return;
-
-let sc=Math.max(cw/sw,ch/sh);
-let w=sw*sc;
-let h=sh*sc;
-
-ctx.clearRect(0,0,cw,ch);
-ctx.drawImage(source,(cw-w)/2,(ch-h)/2,w,h);
-
+let sc=Math.max(720/sw,1280/sh);
+let w=sw*sc,h=sh*sc;
+ctx.clearRect(0,0,720,1280);
+ctx.drawImage(source,(720-w)/2,(1280-h)/2,w,h);
 let g=ctx.createLinearGradient(0,0,0,1280);
 g.addColorStop(0,'rgba(0,0,0,0.15)');
 g.addColorStop(1,'rgba(0,0,0,0.45)');
-
 ctx.fillStyle=g;
 ctx.fillRect(0,0,720,1280);
-
 drawParticles();
 drawVisualizer();
 drawMarquee();
-
 ctx.fillStyle="rgba(0,0,0,0.65)";
 ctx.fillRect(0,1080,720,200);
-
-ctx.fillStyle="#fff";
+let t=document.getElementById('titleInput').value||"AUNG MIN THU";
+if(t.length>28)t=t.slice(0,28)+"...";
+ctx.save();
 ctx.textAlign="center";
 ctx.font="bold 38px Arial";
-
-let t=document.getElementById('titleInput').value||"AUNG MIN THU";
-
-if(t.length>28)t=t.slice(0,28)+"...";
-
+ctx.fillStyle=document.getElementById('titleColor').value;
+ctx.shadowColor=document.getElementById('glowColor').value;
+ctx.shadowBlur=22;
 ctx.fillText(t,360,1145);
-
+ctx.shadowBlur=12;
 ctx.font="bold 30px Arial";
 ctx.fillStyle="#ff4081";
 ctx.fillText("AMT MUSIC COVER AI",360,1210);
-
+ctx.restore();
 drawLEDBorder();
 animationTick++;
 }
 
-/* VIDEO ဖန်တီးမယ် */
-makeBtn.onclick=async()=>{
+/* Audio engine - တစ်ကြိမ်သာ ချိတ်ဆက်မယ် */
+async function setupAudio(){
+if(!audioContext){
+audioContext=new (window.AudioContext||window.webkitAudioContext)();
+audioSource=audioContext.createMediaElementSource(audioPlayer);
+analyser=audioContext.createAnalyser();
+analyser.fftSize=128;
+analyserData=new Uint8Array(analyser.frequencyBinCount);
+audioDestination=audioContext.createMediaStreamDestination();
+audioSource.connect(analyser);
+analyser.connect(audioContext.destination);
+analyser.connect(audioDestination);
+}
+if(audioContext.state==='suspended')await audioContext.resume();
+}
 
+/* Recording ရပ်မယ် */
+function stopRecording(){
+if(!recording)return;
+recording=false;
+if(recordingTimer){
+clearTimeout(recordingTimer);
+recordingTimer=null;
+}
+audioPlayer.removeEventListener('ended',finishRecording);
+if(recorder&&recorder.state!=='inactive'){
+try{recorder.requestData()}catch(e){}
+recorder.stop();
+}
+}
+
+let recorder=null;
+
+/* Video ဖန်တီးမယ် */
+makeBtn.onclick=async()=>{
 if(!songURL){
 alert("သီချင်း / MP4 အရင် ရွေးပေးဦး 🙏");
 return;
 }
-
 if(!imgObj&&(!coverVideo.src||coverVideo.readyState<2)){
 alert("ပုံ သို့မဟုတ် MP4 Video အရင် ရွေးပေးပါ 🙏");
 return;
 }
-
-status.textContent="Video လုပ်နေတယ်... ✨ Effect တွေ ထည့်နေတယ် ⏳";
+if(!audioPlayer.duration||!isFinite(audioPlayer.duration)){
+alert("သီချင်းဖိုင် ဖွင့်လို့ရအောင် ခဏစောင့်ပြီး ထပ်နှိပ်ပါ။");
+return;
+}
 
 makeBtn.disabled=true;
 makeBtn.textContent="⏳ လုပ်နေတယ်...";
-
 downloadBtn.disabled=true;
+status.textContent="Video လုပ်နေတယ်... ✨";
 
 marqueeX=25;
 marqueeDir=1;
 rainbowHue=0;
 ledHue=0;
 animationTick=0;
-
 initParticles();
 
-let iv=null,ac=null,rec=null,stream=null;
+let stream=null;
+let chunks=[];
 
 try{
-
-if(!imgObj&&coverVideo.src){
-coverVideo.pause();
-coverVideo.currentTime=0;
-}
-
-drawFrame();
-
-iv=setInterval(drawFrame,33);
-
-stream=canvas.captureStream(30);
-
-ac=new (window.AudioContext||window.webkitAudioContext)();
-
-if(ac.state==='suspended')await ac.resume();
-
-let src=ac.createMediaElementSource(audioPlayer);
-
-analyser=ac.createAnalyser();
-analyser.fftSize=128;
-
-analyserData=new Uint8Array(analyser.frequencyBinCount);
-
-src.connect(analyser);
-analyser.connect(ac.destination);
-
-let dest=ac.createMediaStreamDestination();
-analyser.connect(dest);
-
-dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-
-let mime='video/webm;codecs=vp9,opus';
-
-if(!MediaRecorder.isTypeSupported(mime)){
-mime='video/webm;codecs=vp8,opus';
-}
-
-if(!MediaRecorder.isTypeSupported(mime)){
-mime='video/webm';
-}
-
-rec=new MediaRecorder(stream,{mimeType:mime});
-
-let chs=[];
-
-rec.ondataavailable=e=>{
-if(e.data.size>0)chs.push(e.data);
-};
-
-rec.onstop=()=>{
-clearInterval(iv);
-
-coverVideo.pause();
-
-recordedBlob=new Blob(chs,{type:'video/webm'});
-
-outVideo.src=URL.createObjectURL(recordedBlob);
-outVideo.style.display='block';
-
-document.getElementById('noVideo').style.display='none';
-document.getElementById('videoStatus').textContent="✅ ရပြီ! LED + သက်တံစာသား + Effect တွေ ပါတယ်!";
-
-downloadBtn.disabled=false;
-
-status.textContent="ရပြီ ✅ Download လုပ်လို့ရပြီ";
-
-makeBtn.disabled=false;
-makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";
-
-outVideo.scrollIntoView({behavior:'smooth'});
-
-stream.getTracks().forEach(t=>t.stop());
-ac.close();
-};
-
 audioPlayer.pause();
 audioPlayer.currentTime=0;
 
 if(!imgObj&&coverVideo.src){
+coverVideo.pause();
 coverVideo.currentTime=0;
 await coverVideo.play();
 }
 
-await audioPlayer.play();
+await setupAudio();
 
-rec.start();
+drawFrame();
+if(drawInterval)clearInterval(drawInterval);
+drawInterval=setInterval(drawFrame,1000/30);
 
-audioPlayer.onended=()=>{
-if(rec&&rec.state!=='inactive')rec.stop();
+stream=canvas.captureStream(30);
+audioDestination.stream.getAudioTracks().forEach(track=>{
+stream.addTrack(track);
+});
+
+let mime='video/webm;codecs=vp9,opus';
+if(!MediaRecorder.isTypeSupported(mime))mime='video/webm;codecs=vp8,opus';
+if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+
+recorder=new MediaRecorder(stream,{mimeType:mime});
+
+recorder.ondataavailable=e=>{
+if(e.data&&e.data.size>0)chunks.push(e.data);
 };
 
-}catch(err){
-
-console.error(err);
-
-if(iv)clearInterval(iv);
-if(stream)stream.getTracks().forEach(t=>t.stop());
-
+recorder.onstop=()=>{
+if(drawInterval){
+clearInterval(drawInterval);
+drawInterval=null;
+}
+if(recordingTimer){
+clearTimeout(recordingTimer);
+recordingTimer=null;
+}
 coverVideo.pause();
 
-if(ac&&ac.state!=='closed')ac.close();
-
+recordedBlob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
+outVideo.src=URL.createObjectURL(recordedBlob);
+outVideo.style.display='block';
+document.getElementById('noVideo').style.display='none';
+document.getElementById('videoStatus').textContent="✅ ရပြီ! LED + သက်တံစာသား + Effect တွေ ပါတယ်!";
+downloadBtn.disabled=false;
+status.textContent="ရပြီ ✅ Download လုပ်လို့ရပြီ";
 makeBtn.disabled=false;
 makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";
+outVideo.scrollIntoView({behavior:'smooth'});
+stream.getTracks().forEach(t=>t.stop());
+};
 
+finishRecording=stopRecording;
+audioPlayer.addEventListener('ended',finishRecording);
+
+recorder.start(500);
+recording=true;
+
+/* သီချင်းဆုံးချိန်ကို ကြည့်ပြီး အရန် timer ထားမယ် */
+let expectedDuration=audioPlayer.duration;
+recordingTimer=setTimeout(()=>{
+stopRecording();
+},Math.max(1000,(expectedDuration-audioPlayer.currentTime)*1000+300));
+
+await audioPlayer.play();
+
+}catch(err){
+console.error(err);
+recording=false;
+if(recordingTimer)clearTimeout(recordingTimer);
+audioPlayer.removeEventListener('ended',finishRecording);
+if(drawInterval){
+clearInterval(drawInterval);
+drawInterval=null;
+}
+if(recorder&&recorder.state!=='inactive'){
+try{recorder.stop()}catch(e){}
+}
+if(stream)stream.getTracks().forEach(t=>t.stop());
+coverVideo.pause();
+makeBtn.disabled=false;
+makeBtn.textContent="🎬 9:16 Video ဖန်တီးမယ်";
 status.textContent="❌ Video ဖန်တီးမရပါ။ Browser ကို ပြန်ဖွင့်စမ်းပါ။";
-
 alert("Video ဖန်တီးရာမှာ အမှားရှိနေပါတယ်။ "+err.message);
 }
 };
@@ -1044,16 +891,12 @@ if(!recordedBlob){
 alert("Video အရင် ဖန်တီးပေးဦး 🙏");
 return;
 }
-
 let a=document.createElement('a');
-
 a.href=URL.createObjectURL(recordedBlob);
 a.download=(document.getElementById('titleInput').value||'AMT')+'_9x16.webm';
-
 document.body.appendChild(a);
 a.click();
 a.remove();
-
 status.textContent="Download ပြီးပြီ ✅ 9:16";
 };
 
@@ -1061,7 +904,6 @@ setInterval(upd,500);
 upd();
 drawWave();
 initParticles();
-
 </script>
 </body>
 </html>
