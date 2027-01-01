@@ -929,10 +929,10 @@ let segEnd = endAt!==null ? endAt : (activeSegment ? activeSegment.en : (eSec>0?
 
 try{
 drawFrame();
-iv=setInterval(drawFrame,33);
+iv=setInterval(drawFrame,42);
 
-stream=canvas.captureStream(30);
-ac=new (window.AudioContext||window.webkitAudioContext)();
+stream=canvas.captureStream(24);
+ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
 if(ac.state==='suspended')await ac.resume();
 
 let src=isSongVideo ? ac.createMediaElementSource(songVideoPreview) : ac.createMediaElementSource(audioPlayer);
@@ -954,7 +954,8 @@ if(!MediaRecorder.isTypeSupported(mime)){
 mime='video/webm';
 }
 
-rec=new MediaRecorder(stream,{mimeType:mime});
+let recOpts={mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000};
+try{rec=new MediaRecorder(stream,recOpts);}catch(e){rec=new MediaRecorder(stream);}
 let chs=[];
 
 rec.ondataavailable=e=>{
@@ -981,7 +982,7 @@ ac.close();
 pl.pause();
 pl.currentTime=segStart||0;
 await pl.play();
-rec.start();
+rec.start(1000);
 
 if(segEnd && segEnd>segStart){
 stopTimer=setTimeout(()=>{
@@ -989,6 +990,7 @@ pl.pause();
 if(rec&&rec.state!=='inactive')rec.stop();
 },(segEnd-segStart)*1000);
 }
+
 pl.onended=()=>{
 if(rec&&rec.state!=='inactive')rec.stop();
 };
@@ -1004,7 +1006,9 @@ status.textContent="❌ Video ဖန်တီးမရပါ။ Browser ကိ�
 alert("Video ဖန်တီးရာမှာ အမှားရှိနေပါတယ်။ "+err.message);
 }
 }
+
 makeBtn.onclick=()=>runMakeVideo();
+
 downloadBtn.onclick=()=>{
 if(!recordedBlob){
 alert("Video အရင် ဖန်တီးပေးဦး 🙏");
@@ -1018,6 +1022,7 @@ a.click();
 a.remove();
 status.textContent="Download ပြီးပြီ ✅ 9:16";
 };
+
 setInterval(upd,500);
 upd();
 drawWave();
